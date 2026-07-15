@@ -3,12 +3,12 @@ Game.interstellarCategoryData = (function () {
     var instance = {};
 
     instance.general = {
-        title: 'Interstellar',
+        title: '银河疆域',
         category: 'general'
     };
 
     instance.faction = {
-        title: 'Faction Star Systems',
+        title: '外星文明星系',
         category: 'faction',
     };
 
@@ -21,84 +21,84 @@ Game.interstellarData = (function(){
 	var instance = {};
 
 	instance.comms = {
-		name: 'Communications',
-		desc: 'This is where you learn about other systems to travel to. <br><b>NB: The first star, Alpha Centauri is 4.3 LY away. 1 IRS will not get you there.</b>',
+		name: '深空通信',
+		desc: '在这里发现可前往的恒星系统。<br><b>提示：第一站半人马座阿尔法星距地球4.3光年，只有1台星际雷达扫描仪还不够。</b>',
 		category: 'general',
 		unlocked: false
 	};
 
 	instance.rocket = {
-		name: 'Rockets',
-		desc: 'This is where you can construct your transport to the stars.',
+		name: '皇家星际飞船',
+		desc: '在这里建造驶向群星的皇家运输飞船。',
 		category: 'general',
-		built: 'Not Built',
+		built: '尚未建造',
 		unlocked: false
 	};
 
 	instance.antimatter = {
-		name: 'Antimatter',
-		desc: 'Your fuel for interstellar travel is produced here. Unfortunately, you can only handle 100k Antimatter per Star System as it is incredibly volatile.<br><br><button class="btn btn-default" onclick="toggleAntimatter()">Toggle Antimatter <span id="antimatterToggled">On</span></button>',
+		name: '反物质容器',
+		desc: '在这里生产星际航行燃料。反物质极不稳定，每控制一个恒星系统最多只能安全储存10万单位。<br><br><button class="btn btn-default" onclick="toggleAntimatter()">切换反物质生产 <span id="antimatterToggled">开启</span></button>',
 		category: 'general',
 		unlocked: false
 	};
 
 	instance.travel = {
-		name: 'Travel',
-		desc: 'Here, you can travel across the cosmos to your heart\'s desire. When you explore a star system, it will appear in the respective faction tab, where you can gain control of it for boosts in the resources present. The number in () after the distance is the antimatter needed to travel there.',
+		name: '星际远征',
+		desc: '在这里向银河深处进发。探索后的恒星系统会归入所属外星文明页面，夺取控制权即可提高当地物资产量。距离后括号内的数字为航行所需反物质。',
 		category: 'general',
 		unlocked: false
 	};
 
 	instance.military = {
-		name: 'Military',
-		desc: 'This is where you can build up your fleet of ships to invade other systems. Your total fleet\'s attributes are based on which ships you own.',
+		name: '皇家星舰舰队',
+		desc: '在这里组建用于星系征服的皇家舰队。舰队总战力、防御与速度由现役舰船共同决定。',
 		category: 'general',
 		unlocked: false
 	};
 
 	instance.carnelian = {
-		name: "Carnelian Resistance",
-		desc: "A ruthless faction with a fierce anger towards the ones in power, most notable, the Prasnian Empire. They are incessant in their opposition and focus their whole force towards attacking their enemies. Because of this, what they offer comprises mostly of upgrades tending towards a more active gameplay.",
+		name: "赤晶自由联邦",
+		desc: "由赤晶母星的反抗者建立，长期与普拉斯尼亚帝国交战。他们推崇主动出击，提供的技术多用于强化即时采集与舰队攻势。",
 		category: "faction",
 		opinion: 0,
 		unlocked: false
 	};
 
 	instance.prasnian = {
-		name: "Prasnian Empire",
-		desc: "The current leader in the galaxy and the faction most focused on keeping things as they are. Opposed to change, they have an authoritarian regime and offer mainly upgrades concerning structures such as the Dysons or Wonders",
+		name: "普拉斯尼亚帝国",
+		desc: "目前银河中最强大的古老帝国，以维持既有秩序为首要目标。他们擅长恒星采能结构与帝国超级工程。",
 		category: "faction",
 		opinion: 0,
 		unlocked: false
 	};
 
 	instance.hyacinite = {
-		name: "Hyacinite Congregation",
-		desc: "The Hyacinite Congregationg is a science loving society, proud of all advances in technology and always looking to the future. They fight for the truth and are welcoming to anyone who shares their beliefs.",
+		name: "风信晶学术共同体",
+		desc: "由多个硅基学术城邦组成，崇尚科学、求真与技术进步，愿意接纳所有认同知识共享的文明。",
 		category: "faction",
 		opinion: 0,
 		unlocked: false
 	};
 
 	instance.kitrinos = {
-		name: "Kitrinos Corporation",
-		desc: "This private company has grown powerful over the galaxy and is inspired by profits, with allies to those who can support their aims. Upgrades offered focus on passive gains, with a large amount of automation.",
+		name: "基特里诺商贸同盟",
+		desc: "从跨星系企业成长为独立文明，以利润和贸易网络维系盟友，擅长自动化生产与离线收益。",
 		category: "faction",
 		opinion: 0,
 		unlocked: false
 	};
 
 	instance.moviton = {
-		name: "Moviton Syndicate",
-		desc: "The Moviton Syndicate is an expansionist centred faction, with a goal of conquest over the galaxy. They often play both sides of a conflict, hoping to gain from the chaos. They offer improvements in your travel, including rocket building and interstellar travel.",
+		name: "莫维顿星际联合",
+		desc: "奉行扩张主义的游牧文明，经常在冲突双方之间谋利，掌握先进飞船建造与星际航行技术。",
 		category: "faction",
 		opinion: 0,
 		unlocked: false
 	};
 
 	instance.overlord = {
-		name: "Overlord Cult",
-		desc: "This faction is shrowded in mystery. While not much is known, a great sense of power overlooks the whole galaxy, seemingly above the other 5 factions and their 'petty' squables. The upgrades from your loyalty to the Overlord are not constrained to a type and vary greatly.",
+		name: "远古霸主教团",
+		desc: "侍奉未知远古意识的神秘文明，仿佛从银河之外俯视其余五方争端。他们掌握的遗产横跨所有技术领域。",
 		category: "faction",
 		opinion: 0,
 		unlocked: false
@@ -114,8 +114,8 @@ Game.commsData = (function(){
 
 	instance.astroBreakthrough = {
 		entryName: 'astroBreakthrough',
-		name: 'Astronomical Breakthrough',
-		desc: 'A huge problem with the theory of interstellar space travel is on the verge of being broken. Make it happen with this upgrade. This is a one time upgrade, increasing your exploration range by 5 Light Years.',
+		name: '星际理论突破',
+		desc: '攻克星际航行理论的最后难题。此为一次性工程，可将探索半径提高5光年。',
 		category: 'comms',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -135,8 +135,8 @@ Game.commsData = (function(){
 
 	instance.IRS = {
 		entryName: 'IRS',
-		name: 'Interstellar Radar Scanner',
-		desc: 'The Overlord gifts you with the technology to discover stars in outer space by using the IRS. Each one increases the exploration range by 1 Light Year.',
+		name: '星际雷达扫描仪',
+		desc: '以远古霸主教团提供的技术搜索深空恒星。每台扫描仪使探索半径提高1光年。',
 		category: 'comms',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -161,8 +161,8 @@ Game.rocketData = (function(){
 	var instance = {};
 
 	instance.tier1Rocket = {
-		name: 'Rocket Ship',
-		desc: 'The Rocket Ship can travel to Stars in the Milky Way, but cannot land on objects within the systems.',
+		name: '皇家星际飞船',
+		desc: '可航行至银河系中的恒星，但无法在目标星系内的天体表面着陆。',
 		category: 'rocket',
 		max: 1,
 		unlocked: true,
@@ -184,9 +184,9 @@ Game.rocketPartsData = (function(){
 	var instance = {};
 
 	instance.shield = {
-		name: 'Shield Plating',
+		name: '辐射屏蔽装甲',
 		entryName: 'shield',
-		desc: 'This plating combats the Sun\'s radiation, and can protect anyone inside from the frigid cold of space.',
+		desc: '抵御恒星辐射与深空严寒，保护飞船中的乘员和设备。',
 		category: 'rocketParts',
 		max: 50,
 		unlocked: true,
@@ -204,9 +204,9 @@ Game.rocketPartsData = (function(){
 	};
 
 	instance.engine = {
-		name: 'Engine Unit',
+		name: '反物质引擎单元',
 		entryName: 'engine',
-		desc: 'These combine antimatter with matter in a controlled reaction to create propulsion that will carry you to the stars.',
+		desc: '让物质与反物质受控湮灭，产生足以驶向群星的推进力。',
 		category: 'rocketParts',
 		max: 25,
 		unlocked: true,
@@ -224,9 +224,9 @@ Game.rocketPartsData = (function(){
 	};
 
 	instance.aero = {
-		name: 'Aerodynamic Sections',
+		name: '大气升降组件',
 		entryName: 'aero',
-		desc: 'These allow for easy takeoffs and landings out of atmospheres so that you don\'t have to worry about air resistance.',
+		desc: '优化飞船在大气中的起降过程，降低空气阻力带来的风险。',
 		category: 'rocketParts',
 		max: 15,
 		unlocked: true,
@@ -253,8 +253,8 @@ Game.antimatterData = (function(){
 
 	instance.drive = {
 		entryName: 'drive',
-		name: 'Alcubierre Drive',
-		desc: 'This powerful reactor can turn high-energy plasma into the most efficient fuel we can imagine.',
+		name: '阿库别瑞曲率引擎',
+		desc: '以高能等离子核心驱动时空曲率装置，制造并封装星际航行所需的反物质。',
 		category: 'antimatter',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -285,8 +285,8 @@ Game.militaryData = (function(){
 
 	instance.scout = {
 		entryName: 'scout',
-		name: 'Scout',
-		desc: 'Scout ships are the smallest and fastest ships and cost the least of all. Despite their seemingly little worth, they are important in battle and in numbers, can be deadly.',
+		name: '皇家侦察舰',
+		desc: '舰队中最小、最快且造价最低的舰船。单舰火力有限，集群作战时却足以致命。',
 		category: 'military',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -309,8 +309,8 @@ Game.militaryData = (function(){
 
 	instance.frigate = {
 		entryName: 'frigate',
-		name: 'Frigate',
-		desc: 'Larger than scouts, Frigates are among the smaller side of ship warefare. They have more power than scouts, but are significantly slower.',
+		name: '皇家护卫舰',
+		desc: '比侦察舰更大、火力更强，但航速明显较慢，是早期舰队的可靠骨干。',
 		category: 'military',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -333,8 +333,8 @@ Game.militaryData = (function(){
 
 	instance.corvette = {
 		entryName: 'corvette',
-		name: 'Corvette',
-		desc: 'The Corvette is a mid-sized ship with decent speed, given its other attributes. What it lacks in defense, it makes up for in power and speed and is a good ship to populate your fleets with.',
+		name: '皇家轻巡舰',
+		desc: '兼具火力与速度的中型舰船，防御稍弱，适合大规模编入皇家舰队。',
 		category: 'military',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -357,8 +357,8 @@ Game.militaryData = (function(){
 
 	instance.battlecruiser = {
 		entryName: 'battlecruiser',
-		name: 'Battle Cruiser',
-		desc: 'The Battle Cruiser is a costly investment, but pays off with a balanced mix of power, defense and speed. It is a high-end ship, both in terms of attributes and cost.',
+		name: '皇家战列巡洋舰',
+		desc: '造价高昂的高级主力舰，在火力、防御与速度之间取得均衡。',
 		category: 'military',
 		unlocked: true,
 		displayNeedsUpdate: true,
@@ -381,8 +381,8 @@ Game.militaryData = (function(){
 
 	instance.capitalship = {
 		entryName: 'capitalship',
-		name: 'Capital Ship',
-		desc: 'The Capital Ship is a Defense-heavy ship, but can still pack a punch with it\'s large attack force. The main downside is the slow speed, dragging the fleet\'s manouverability down.',
+		name: '皇家帝国旗舰',
+		desc: '以重型防御和巨炮构成舰队核心，强大但缓慢，会降低整个舰队的机动性。',
 		category: 'military',
 		unlocked: true,
 		displayNeedsUpdate: true,

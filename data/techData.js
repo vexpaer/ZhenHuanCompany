@@ -10,11 +10,11 @@ Game.techData = (function () {
         htmlIdButton: null,
         displayNeedsUpdate: true,
 
-        name: 'Research',
-        desc: 'Purchase to unlock something.',
+        name: '科技研究',
+        desc: '投入科研档案以解锁新技术。',
         notifyTitle: null,
         notifyText: null,
-        buttonText: 'Unlock',
+        buttonText: '解锁',
 
         current: 0,
         maxLevel: 1,
@@ -71,9 +71,9 @@ Game.techData = (function () {
 
     // Researches
     instance.unlockStorage = $.extend({}, techBase, {
-        name: 'Storage Upgrades',
-        desc: 'This will allow you to build storage upgrades to increase the maximum on the amount of resource you can have at once.',
-        buttonText: 'Unlock Storage',
+        name: '仓储扩建',
+        desc: '解锁各类仓储扩建工程，提高物资储量上限。',
+        buttonText: '解锁仓储扩建',
         type: TECH_TYPE.UNLOCK,
         unlocked: true,
         costType: COST_TYPE.FIXED,
@@ -85,9 +85,9 @@ Game.techData = (function () {
     });
     
     instance.unlockBasicEnergy = $.extend({}, techBase, {
-        name: 'Basic Energy Production',
-        desc: 'You will be able to produce power from steam engines using Charcoal made from wood in a furnace.',
-        buttonText: 'Unlock Basic Energy Production',
+        name: '基础能源生产',
+        desc: '解锁燃煤蒸汽机，为皇家工坊的蓄电池组充能。',
+        buttonText: '解锁基础能源',
         type: TECH_TYPE.UNLOCK,
         unlocked: true,
         costType: COST_TYPE.FIXED,
@@ -100,9 +100,9 @@ Game.techData = (function () {
     });
 
     instance.unlockOil = $.extend({}, techBase, {
-        name: 'Oil Processing',
-        desc: 'Oil used to fuel more advanced machines that gather resources and also to produce more power than basic means. Unlocking Oil Processing allows you to extract it from the ground.',
-        buttonText: 'Unlock Oil',
+        name: '石油加工',
+        desc: '掌握地下采油与炼化技术，为高级采集机械和能源设施供应石油桶。',
+        buttonText: '解锁石油加工',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -113,9 +113,9 @@ Game.techData = (function () {
     });
 
     instance.unlockSolar = $.extend({}, techBase, {
-        name: 'Solar Panels',
-        desc: 'Solar Panels produce Energy without the need for fuel, but they do it slower than other forms of Energy production.',
-        buttonText: 'Unlock Solar Panels',
+        name: '太阳能板',
+        desc: '太阳能板无需燃料即可充能，但初期效率低于燃料电站。',
+        buttonText: '解锁太阳能板',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -126,9 +126,9 @@ Game.techData = (function () {
     });
 
     instance.unlockMachines = $.extend({}, techBase, {
-        name: 'Resource Machines',
-        desc: 'Resource Machines produce more resources than simple methods but require a constant supply of power to work.',
-        buttonText: 'Unlock Resource Machines',
+        name: '工业生产机械',
+        desc: '自动化机械的产量远胜人工采集，但需要持续供电。',
+        buttonText: '解锁生产机械',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -139,9 +139,9 @@ Game.techData = (function () {
     });
 
     instance.unlockDestruction = $.extend({}, techBase, {
-        name: 'Destruction of Machines',
-        desc: 'This allows you to destroy machines you have already created. It can be useful when there are more efficient methods of gaining resources, or if you don\'t have enough energy to support your machines.',
-        buttonText: 'Unlock Destruction',
+        name: '设施拆除',
+        desc: '允许拆除已建设施，适合淘汰低效设备或缓解能源不足。',
+        buttonText: '解锁设施拆除',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -151,11 +151,11 @@ Game.techData = (function () {
     });
 
     instance.unlockSolarSystem = $.extend({}, techBase, {
-        name: 'Space',
-        desc: 'Unlocking space-travel allows for launching of rockets and opens a whole new field of research.',
-        buttonText: 'Unlock Space Travel',
-        notifyTitle: 'new Tab!',
-        notifyText: 'You\'ve unlocked the Solar System Tab!',
+        name: '皇家航天计划',
+        desc: '完成地球工业积累后启动航天计划，开放火箭发射与真实太阳系探索。',
+        buttonText: '解锁太空航行',
+        notifyTitle: '新区域开放！',
+        notifyText: '太阳系星图已经开放！',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -167,9 +167,9 @@ Game.techData = (function () {
     });
 
     instance.unlockRocketFuelT2 = $.extend({}, techBase, {
-        name: 'Oxidisation',
-        desc: 'Oxidisation is a more efficient process of creating Rocket Fuel.',
-        buttonText: 'Unlock Oxidisation',
+        name: '氧化剂工程',
+        desc: '以更高效的氧化反应配制火箭燃料。',
+        buttonText: '解锁氧化剂工程',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -181,9 +181,9 @@ Game.techData = (function () {
     });
 
     instance.unlockRocketFuelT3 = $.extend({}, techBase, {
-        name: 'Hydrazine',
-        desc: 'Hydrazine is a compound created by Methane that increases the speed at which rocket fuel can be produced in a Hydrazine Catalyst Machine.',
-        buttonText: 'Unlock Hydrazine',
+        name: '肼燃料催化',
+        desc: '利用甲烷合成肼类化合物，大幅提升火箭燃料的生产速度。',
+        buttonText: '解锁肼燃料催化',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -194,9 +194,9 @@ Game.techData = (function () {
     });
 
     instance.unlockLabT2 = $.extend({}, techBase, {
-        name: 'Tier 2 Science',
-        desc: 'Researching this will allow you to increase your science production drastically.',
-        buttonText: 'Unlock Tier 2 Science',
+        name: '第二代科研体系',
+        desc: '建立工业化皇家科学院，大幅提高科研档案产量。',
+        buttonText: '解锁第二代科研',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -206,9 +206,9 @@ Game.techData = (function () {
     });
 
     instance.unlockLabT3 = $.extend({}, techBase, {
-        name: 'Tier 3 Science',
-        desc: 'Researching this will allow you to access the third tier of science production, creating much more science than the previous tiers.',
-        buttonText: 'Unlock Tier 3 Science',
+        name: '第三代科研体系',
+        desc: '建立行星联合研究院，使科研档案产量再度跃升。',
+        buttonText: '解锁第三代科研',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -218,9 +218,9 @@ Game.techData = (function () {
     });
 
     instance.unlockLabT4 = $.extend({}, techBase, {
-        name: 'Tier 4 Science',
-        desc: 'Researching this will allow you to access the fourth tier of science production, creating 10 times as much science as the previous tier.',
-        buttonText: 'Unlock Tier 4 Science',
+        name: '第四代科研体系',
+        desc: '接入量子科研网络，使科研档案产量达到上一代的十倍。',
+        buttonText: '解锁第四代科研',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -229,9 +229,9 @@ Game.techData = (function () {
     });
 
     instance.unlockBatteries = $.extend({}, techBase, {
-        name: 'Tier 1 Batteries',
-        desc: 'Tier 1 Batteries improve the amount of energy you can store at once.',
-        buttonText: 'Unlock Batteries',
+        name: '第一代电池组',
+        desc: '扩建第一代电池组，提高蓄电池储量上限。',
+        buttonText: '解锁第一代电池组',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -243,9 +243,9 @@ Game.techData = (function () {
     });
 
     instance.unlockBatteriesT2 = $.extend({}, techBase, {
-        name: 'Tier 2 Batteries',
-        desc: 'Tier 2 Batteries improve the amount of energy you can store at once',
-        buttonText: 'Unlock T2 Batteries',
+        name: '第二代电池组',
+        desc: '以工业储能技术进一步提高蓄电池储量上限。',
+        buttonText: '解锁第二代电池组',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -257,9 +257,9 @@ Game.techData = (function () {
     });
 
     instance.unlockBatteriesT3 = $.extend({}, techBase, {
-        name: 'Tier 3 Batteries',
-        desc: 'Tier 3 Batteries improve the amount of energy you can store at once',
-        buttonText: 'Unlock T3 Batteries',
+        name: '第三代电池组',
+        desc: '以行星级储能技术进一步提高蓄电池储量上限。',
+        buttonText: '解锁第三代电池组',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -271,9 +271,9 @@ Game.techData = (function () {
     });
 
     instance.unlockBatteriesT4 = $.extend({}, techBase, {
-        name: 'Tier 4 Batteries',
-        desc: 'Tier 4 Batteries improve the amount of energy you can store at once',
-        buttonText: 'Unlock T4 Batteries',
+        name: '第四代电池组',
+        desc: '以量子储能技术进一步提高蓄电池储量上限。',
+        buttonText: '解锁第四代电池组',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -284,9 +284,9 @@ Game.techData = (function () {
     });
 
     instance.unlockPlasma = $.extend({}, techBase, {
-        name: 'Plasma Tier 1 Technology',
-        desc: 'This allows you to turn your energy and hydrogen into Plasma',
-        buttonText: 'Unlock Plasma',
+        name: '第一代等离子技术',
+        desc: '将蓄电池中的能量注入氢燃料，制造等离子核心。',
+        buttonText: '解锁等离子核心',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -303,9 +303,9 @@ Game.techData = (function () {
     });
 
     instance.unlockPlasmaTier2 = $.extend({}, techBase, {
-        name: 'Plasma Tier 2 Technology',
-        desc: 'This research unlocks the second tier of Plasma production, the Plasmatic Pit',
-        buttonText: 'Unlock Plasma Tier 2',
+        name: '第二代等离子技术',
+        desc: '解锁工业等离子约束井，提高等离子核心产量。',
+        buttonText: '解锁第二代等离子技术',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -316,9 +316,9 @@ Game.techData = (function () {
     });
 
     instance.unlockPSU = $.extend({}, techBase, {
-        name: 'Plasma Storage Units',
-        desc: 'PSUs increase the limit on plasma you can store at once.',
-        buttonText: 'Unlock PSUs',
+        name: '等离子封装单元',
+        desc: '磁约束封装单元可提高等离子核心储量上限。',
+        buttonText: '解锁封装单元',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -330,9 +330,9 @@ Game.techData = (function () {
     });
 
     instance.unlockPSUT2 = $.extend({}, techBase, {
-        name: 'Tier 2 Plasma Storage Units',
-        desc: 'Tier 2 PSUs are more efficient at storing plasma but they are significantly larger and require more resources to make.',
-        buttonText: 'Unlock T2 PSUs',
+        name: '第二代等离子封装单元',
+        desc: '更大型、更稳定的封装单元可高效储存等离子核心，但造价也更高。',
+        buttonText: '解锁第二代封装单元',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -343,9 +343,9 @@ Game.techData = (function () {
     });
 
     instance.unlockEmc = $.extend({}, techBase, {
-        name: 'Energy-Mass Conversion',
-        desc: 'This power technology not only lets you create existing resources, but allows you to make new, and only creatable elements, such as meteorite.',
-        buttonText: 'Unlock EMC',
+        name: '质能转换',
+        desc: '以能量重组物质，不仅能复制现有物资，还可制造陨星合金等人工材料。',
+        buttonText: '解锁质能转换',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -357,9 +357,9 @@ Game.techData = (function () {
     });
 
     instance.unlockMeteorite = $.extend({}, techBase, {
-        name: 'Meteorite',
-        desc: 'Meteorite is one of the rare resources in the Galaxy as it is an artificial one. All of the pre-existing Meteorite that once was in the Kuiper Belt, and similar asteroid fields in other solar systems, has all been mined away. Now, the only way to get is to make it in machines from energy.',
-        buttonText: 'Unlock Meteorite',
+        name: '陨星合金',
+        desc: '天然高强陨星矿早已被采尽，如今只能以等离子核心和先进机械重新精炼这种银河稀有合金。',
+        buttonText: '解锁陨星合金',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -371,9 +371,9 @@ Game.techData = (function () {
     });
 
     instance.unlockMeteoriteTier1 = $.extend({}, techBase, {
-        name: 'Meteorite Tier 1',
-        desc: 'Research an automated way to gather Meteorite so that you don\'t have to worry about losing out when you\'re not around.',
-        buttonText: 'Unlock Meteorite Tier 1',
+        name: '第一代陨星合金生产',
+        desc: '研究自动化合金打印技术，使陨星合金可以持续生产。',
+        buttonText: '解锁第一代合金生产',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -386,9 +386,9 @@ Game.techData = (function () {
     });
 
     instance.unlockMeteoriteTier2 = $.extend({}, techBase, {
-        name: 'Meteorite Tier 2',
-        desc: 'Research a more efficient method of getting meteorite than creating it artificially.',
-        buttonText: 'Unlock Meteorite Tier 2',
+        name: '第二代陨星合金生产',
+        desc: '研究比人工合成更高效的陨星捕获与精炼技术。',
+        buttonText: '解锁第二代合金生产',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -399,9 +399,9 @@ Game.techData = (function () {
     });
 
     instance.unlockDyson = $.extend({}, techBase, {
-        name: 'Dyson Ring',
-        desc: 'Dyson Rings produce huge amounts of energy by surrounding the sun in solar stations.',
-        buttonText: 'Unlock Dyson Rings',
+        name: '恒星采能环',
+        desc: '在恒星周围部署环形太阳能站，为太阳系帝国提供巨量能源。',
+        buttonText: '解锁恒星采能环',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -413,9 +413,9 @@ Game.techData = (function () {
     });
 
     instance.unlockDysonSphere = $.extend({}, techBase, {
-        name: 'Dyson Swarms and Spheres',
-        desc: 'The Dyson Swarms encapsulate the sun in rings of solar stations, whereas Spheres completely encompasses it to allows you to harness enough energy to go interstellar.',
-        buttonText: 'Unlock Dyson Swarms/Spheres',
+        name: '皇家戴森云与戴森球',
+        desc: '戴森云以采能卫星包围恒星，戴森球则将其完全封装，为银河扩张提供能源。',
+        buttonText: '解锁戴森云与戴森球',
         type: TECH_TYPE.UNLOCK,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -428,9 +428,9 @@ Game.techData = (function () {
     //Upgrades
 
     instance.upgradeResourceTech = $.extend({}, techBase, {
-        name: 'Upgrade Resource Technology',
-        desc: 'Make your resource machines produce even more resources than before. This upgrade doubles the amount they produce for each unit of Energy.',
-        buttonText: 'Upgrade Resource Tech',
+        name: '升级生产技术',
+        desc: '改良工业机械，使其每消耗一单位能源可生产双倍物资。',
+        buttonText: '升级生产技术',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -448,9 +448,9 @@ Game.techData = (function () {
     });
 
     instance.upgradeEngineTech = $.extend({}, techBase, {
-        name: 'Upgrade Engine Technology',
-        desc: 'Upgrading Engine Technology will make Charcoal engines produce 4 Energy per second instead of 2.',
-        buttonText: 'Upgrade Charcoal Engines',
+        name: '升级蒸汽机技术',
+        desc: '升级后，每台燃煤蒸汽机每秒充能4点，而非2点。',
+        buttonText: '升级燃煤蒸汽机',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -463,9 +463,9 @@ Game.techData = (function () {
     });
 
     instance.upgradeSolarTech = $.extend({}, techBase, {
-        name: 'Upgrade Solar Technology',
-        desc: 'Upgrading Solar Technology will make solar panels produce 3 Energy per second instead of 1.5.',
-        buttonText: 'Upgrade Solar Panels',
+        name: '升级太阳能技术',
+        desc: '升级后，每块太阳能板每秒充能3点，而非1.5点。',
+        buttonText: '升级太阳能板',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         cost: {
@@ -479,8 +479,8 @@ Game.techData = (function () {
     });
 
     instance.efficiencyResearch = $.extend({}, techBase, {
-        name: 'Resource Efficiency',
-        desc: 'Resource Efficiency increases the income of resources by 1%/s per purchase.',
+        name: '物资生产效率',
+        desc: '每次研究使所有物资产量提高1%。',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         maxLevel: -1,
@@ -490,8 +490,8 @@ Game.techData = (function () {
     });
 
     instance.scienceEfficiencyResearch = $.extend({}, techBase, {
-        name: 'Science Efficiency',
-        desc: 'Science Efficiency increases the science production by 2% per purchase.',
+        name: '科研整理效率',
+        desc: '每次研究使科研档案产量提高2%。',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         maxLevel: -1,
@@ -501,8 +501,8 @@ Game.techData = (function () {
     });
 
     instance.energyEfficiencyResearch = $.extend({}, techBase, {
-        name: 'Energy Efficiency',
-        desc: 'Energy Efficiency decreases the energy consumption of all machines by 1%/s per purchase.',
+        name: '能源利用效率',
+        desc: '每次研究使所有机械的能源消耗降低1%。',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         maxLevel: 25,
@@ -512,8 +512,8 @@ Game.techData = (function () {
     });
 
     instance.batteryEfficiencyResearch = $.extend({}, techBase, {
-        name: 'Battery Efficiency',
-        desc: 'Battery Efficiency improves the storage capabilities of your batteries by 1% per upgrade.',
+        name: '电池储能效率',
+        desc: '每次研究使电池组的储能上限提高1%。',
         type: TECH_TYPE.UPGRADE,
         costType: COST_TYPE.FIXED,
         maxLevel: 200,

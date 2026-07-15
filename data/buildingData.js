@@ -11,8 +11,8 @@ Game.buildingData = (function () {
 
     // Energy
     instance.energyT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Charcoal Engine',
-        desc: 'Burns Charcoal to produce a steady source of Energy.',
+        name: '手工业蒸汽机',
+        desc: '燃烧煤炭驱动蒸汽机，为皇家工坊的蓄电池组持续充能。',
         resource: 'energy',
         resourcePerSecond: {
             'energy': 2,
@@ -25,11 +25,11 @@ Game.buildingData = (function () {
     });
 
     instance.energyT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Solar Panel',
-        desc: 'Gains Energy slowly from the sun without using any resources.',
+        name: '工业太阳能板',
+        desc: '利用日照缓慢充能，不消耗任何燃料。',
         resource: 'energy',
         resourcePerSecond: {
-            'energy': 1.5
+            'energy': 2
         },
         cost: {
             'metal': 30,
@@ -38,8 +38,8 @@ Game.buildingData = (function () {
     });
 
     instance.energyT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Methane Power Station',
-        desc: 'Burn powerful methane from Venus to satisfy all your power needs.',
+        name: '行星甲烷电站',
+        desc: '燃烧从金星运回的甲烷，为行星工业提供高额电力。',
         resource: 'energy',
         resourcePerSecond: {
             'energy': 23,
@@ -52,8 +52,8 @@ Game.buildingData = (function () {
     });
 
     instance.energyT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Nuclear Power Station',
-        desc: 'Uses fission to create large amounts of power.',
+        name: '量子核裂变站',
+        desc: '利用受控核裂变为大规模量子设施供电。',
         resource: 'energy',
         resourcePerSecond: {
             'energy': 153,
@@ -66,8 +66,8 @@ Game.buildingData = (function () {
     });
 
     instance.energyT5 = $.extend({}, baseProducerBuilding, {
-        name: 'Magmatic Dynamo',
-        desc: 'The Magmatic Dynamo is a method of producing power by using lava as a fuel. Because of the extreme temperature of lava, a lot of Energy can be produced at once.',
+        name: '星际地热磁流机',
+        desc: '抽取地热矿浆的极端热能，通过磁流发电为星际工程快速充能。',
         resource: 'energy',
         resourcePerSecond: {
             'energy': 191,
@@ -81,8 +81,8 @@ Game.buildingData = (function () {
     });
 
     instance.energyT6 = $.extend({}, baseProducerBuilding, {
-        name: 'Fusion Reactor',
-        desc: 'In a fusion reaction, Energy is released when two light atomic nuclei are fused together to form one heavier atom. This is the same reaction that occurs in stars and produces a lot of power.',
+        name: '恒星聚变反应堆',
+        desc: '让氢与氦-3发生受控聚变，复制恒星内部反应并释放巨量能源。',
         resource: 'energy',
         resourcePerSecond: {
             'energy': 273,
@@ -98,8 +98,8 @@ Game.buildingData = (function () {
 
     // Plasma
     instance.plasmaT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Super-Heater',
-        desc: 'The Super-Heater throws electricity at Hydrogen to turn it into a plasmatic substance.',
+        name: '手工业等离子实验炉',
+        desc: '用最初的磁约束设备向氢燃料注入巨量电能，将其封装成等离子核心。',
         resource: 'plasma',
         resourcePerSecond: {
             'energy': -1000,
@@ -114,8 +114,8 @@ Game.buildingData = (function () {
     });
 
     instance.plasmaT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Plasmatic Pit',
-        desc: 'This contraption converts Helium into Plasma through firing intensive energy bolts at the gas cloud.',
+        name: '工业等离子约束井',
+        desc: '以密集能束轰击氦-3气团，并用工业磁场约束生成的等离子体。',
         resource: 'plasma',
         resourcePerSecond: {
             'energy': -8500,
@@ -130,8 +130,8 @@ Game.buildingData = (function () {
     });
 
     instance.plasmaT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Electron Bath',
-        desc: 'Bathing in Electrons. What could go wrong?',
+        name: '行星电子洪流炉',
+        desc: '让氢与氦-3穿过电子洪流，高效批量制造等离子核心。',
         resource: 'plasma',
         resourcePerSecond: {
             'energy': -15000,
@@ -148,8 +148,8 @@ Game.buildingData = (function () {
 
     // Uranium
     instance.uraniumT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Grinder',
-        desc: 'Pulverizes Uranium for easy transportation out of deep mineshafts.',
+        name: '手工业铀矿筛',
+        desc: '粉碎并筛选铀矿石，制成便于运输的初级铀燃料棒。',
         resource: 'uranium',
         resourcePerSecond: {
             'uranium': 1
@@ -162,8 +162,8 @@ Game.buildingData = (function () {
     });
 
     instance.uraniumT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Cubic Teleposer',
-        desc: 'This teleposes blocks of rock from far underground to the surface so that Uranium can be mined more easily.',
+        name: '工业矿体传送机',
+        desc: '把深层含铀矿体直接传送至地表，提高铀燃料棒产量。',
         resource: 'uranium',
         resourcePerSecond: {
             'energy': -40,
@@ -177,8 +177,8 @@ Game.buildingData = (function () {
     });
 
     instance.uraniumT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Uranium Enricher',
-        desc: 'The Enricher increases the quality of uranium mined and thus allows more of the uranium in rocks to be used in your company.',
+        name: '行星铀浓缩厂',
+        desc: '集中处理各地铀矿，提高可用于帝国核工业的燃料纯度。',
         resource: 'uranium',
         resourcePerSecond: {
             'energy': -180,
@@ -192,8 +192,8 @@ Game.buildingData = (function () {
     });
 
     instance.uraniumT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Yellowcake Recycler',
-        desc: 'Recycles used-up Uranium to provide the resources with a second use. This greatly increases the amount of Uranium you can use per second.',
+        name: '量子核料循环器',
+        desc: '回收乏燃料中的可裂变物质，让铀燃料棒获得第二次服役机会。',
         resource: 'uranium',
         resourcePerSecond: {
             'energy': -436,
@@ -208,8 +208,8 @@ Game.buildingData = (function () {
 
     // Lava
     instance.lavaT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Heat Resistant Crucible',
-        desc: 'You can use a modified crucible to pick up lava and to store it for later use.',
+        name: '手工业耐热坩埚',
+        desc: '用改良坩埚收集少量高温矿浆并密封入罐。',
         resource: 'lava',
         resourcePerSecond: {
             'lava': 1
@@ -221,8 +221,8 @@ Game.buildingData = (function () {
     });
 
     instance.lavaT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Lava Extractor',
-        desc: 'This extracts lava from volcanoes automatically and quickly.',
+        name: '工业地热抽取泵',
+        desc: '从火山通道自动抽取矿浆，稳定灌装地热矿浆罐。',
         resource: 'lava',
         resourcePerSecond: {
             'energy': -58,
@@ -236,8 +236,8 @@ Game.buildingData = (function () {
     });
 
     instance.lavaT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Igneous Extruder',
-        desc: 'Instead of going out and finding lava, it can be more convenient to make it yourself with heat and pressure.',
+        name: '行星岩浆挤压机',
+        desc: '以高温高压熔融岩石，在行星基地直接制造地热矿浆。',
         resource: 'lava',
         resourcePerSecond: {
             'energy': -237,
@@ -251,8 +251,8 @@ Game.buildingData = (function () {
     });
 
     instance.lavaT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Volcanic Veluptuator',
-        desc: 'A melting pot of misery, pouring lava out from mined rock.',
+        name: '量子地幔精炼炉',
+        desc: '深入地幔分解矿岩，以量子热场连续产出高纯地热矿浆。',
         resource: 'lava',
         resourcePerSecond: {
             'energy': -689,
@@ -271,8 +271,8 @@ Game.buildingData = (function () {
 
     // Oil
     instance.oilT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Small Pump',
-        desc: 'Build a small pump to extract Oil from the ground.',
+        name: '手工业采油泵',
+        desc: '用简易泵机从浅层油井抽取石油并装桶。',
         resource: 'oil',
         resourcePerSecond: {
             'oil': 1
@@ -284,8 +284,8 @@ Game.buildingData = (function () {
     });
 
     instance.oilT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Pumpjack',
-        desc: 'Pumpjacks are much bigger than small pumps and produce Oil on an industrial scale but they require a lot of Energy.',
+        name: '工业抽油机',
+        desc: '以电力驱动大型抽油机，在工业规模上持续生产石油桶。',
         resource: 'oil',
         resourcePerSecond: {
             'energy': -4,
@@ -299,8 +299,8 @@ Game.buildingData = (function () {
     });
 
     instance.oilT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Oil Field',
-        desc: 'Oil Fields are large open spaces, usually found in deserts where vast oil wells can be found under the ground.',
+        name: '行星油田群',
+        desc: '整合荒漠中的大型地下油藏，形成覆盖行星的石油供应网络。',
         resource: 'oil',
         resourcePerSecond: {
             'energy': -12,
@@ -314,8 +314,8 @@ Game.buildingData = (function () {
     });
 
     instance.oilT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Offshore Rig',
-        desc: 'Offshore Rigs are megastructures floating in the oceans, extracting Oil from under the sea-beds.',
+        name: '量子深海钻井台',
+        desc: '漂浮于海洋的巨型平台，以量子勘探技术开采海床油藏。',
         resource: 'oil',
         resourcePerSecond: {
             'energy': -44,
@@ -330,8 +330,8 @@ Game.buildingData = (function () {
 
     // Metal
     instance.metalT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Miner',
-        desc: 'Build a pickaxe for your miner.',
+        name: '手工业采矿队',
+        desc: '为皇家矿工配发镐具，开采并锻打最初的钢材。',
         resource: 'metal',
         unlocked: true,
         resourcePerSecond: {
@@ -344,8 +344,8 @@ Game.buildingData = (function () {
     });
 
     instance.metalT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Heavy Drill',
-        desc: 'Heavy Drills mine Metal at mass.',
+        name: '工业重型钻机',
+        desc: '批量开采铁矿并送入炼钢厂，形成稳定钢材产能。',
         resource: 'metal',
         resourcePerSecond: {
             'energy': -2,
@@ -359,8 +359,8 @@ Game.buildingData = (function () {
     });
 
     instance.metalT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Giga Drill',
-        desc: 'Giga Drills extract Metal at colossal speeds.',
+        name: '行星巨构钻机',
+        desc: '在大陆矿带高速作业，为行星工业提供海量钢材。',
         resource: 'metal',
         resourcePerSecond: {
             'energy': -9,
@@ -374,8 +374,8 @@ Game.buildingData = (function () {
     });
 
     instance.metalT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Quantum Drill',
-        desc: 'Quantum Drills bend the space-time continuum to get metal faster than physically possible.',
+        name: '量子相位钻机',
+        desc: '弯曲局部时空，从矿层中以超越常规效率的速度提取钢材。',
         resource: 'metal',
         resourcePerSecond: {
             'energy': -24,
@@ -390,8 +390,8 @@ Game.buildingData = (function () {
 
     // Gem
     instance.gemT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Gem Miner',
-        desc: 'Build an improved pickaxe to mine Gems.',
+        name: '手工业晶体矿工',
+        desc: '使用精细矿镐筛选可加工为工业晶体的原矿。',
         resource: 'gem',
         unlocked: true,
         resourcePerSecond: {
@@ -404,8 +404,8 @@ Game.buildingData = (function () {
     });
 
     instance.gemT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Advanced Drill',
-        desc: 'Advanced Drills mine gem at mass. Because of the toughness of the drill needed it is slower than the heavy drill.',
+        name: '工业精密钻机',
+        desc: '以高强钻头批量开采晶体矿，速度稍慢但纯度更高。',
         resource: 'gem',
         resourcePerSecond: {
             'energy': -2,
@@ -419,8 +419,8 @@ Game.buildingData = (function () {
     });
 
     instance.gemT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Diamond Encrusted Drill',
-        desc: 'The Diamond Encrusted Drill is one of the strongest drills in the solar system, and as such, can collect Gems faster than anything before it.',
+        name: '行星金刚石钻机',
+        desc: '使用金刚石钻头贯穿行星矿层，大幅提高工业晶体产量。',
         resource: 'gem',
         resourcePerSecond: {
             'energy': -15,
@@ -434,8 +434,8 @@ Game.buildingData = (function () {
     });
 
     instance.gemT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Carbyne Drill',
-        desc: 'Carbyne Drills one of the strongest drills in the solar system, and as such, can collect Gems faster than anything before it.',
+        name: '量子卡宾钻机',
+        desc: '以超强卡宾材料和量子定位系统精确切取高纯工业晶体。',
         resource: 'gem',
         resourcePerSecond: {
             'energy': -40,
@@ -450,8 +450,8 @@ Game.buildingData = (function () {
 
     // Charcoal
     instance.charcoalT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Woodburner',
-        desc: 'Build a shovel for your woodburner.',
+        name: '手工业炭窑',
+        desc: '将木材送入传统炭窑，烧制早期工业所需的煤炭。',
         resource: 'charcoal',
         resourcePerSecond: {
             'wood': -2,
@@ -464,8 +464,8 @@ Game.buildingData = (function () {
     });
 
     instance.charcoalT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Furnace',
-        desc: 'Furnaces use electric heaters to produce heat to turn Wood into Charcoal. Because of the increased heat, the process is more efficient.',
+        name: '工业电热炉',
+        desc: '用电热炉稳定热解木材，比传统炭窑更高效。',
         resource: 'charcoal',
         resourcePerSecond: {
             'energy': -3,
@@ -480,8 +480,8 @@ Game.buildingData = (function () {
     });
 
     instance.charcoalT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Industrial Kiln',
-        desc: 'These large kilns are much for effective than previous methods of creating charcoal and use less wood to make the same amount as a furnace.',
+        name: '行星热解窑群',
+        desc: '覆盖行星林区的大型窑群，以更少木材批量生产煤炭。',
         resource: 'charcoal',
         resourcePerSecond: {
             'energy': -13,
@@ -496,8 +496,8 @@ Game.buildingData = (function () {
     });
 
     instance.charcoalT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Forest Fryer',
-        desc: 'Forests? What forests?',
+        name: '量子生物质裂解器',
+        desc: '在封闭量子热场中裂解生物质，不必再让整片森林化为灰烬。',
         resource: 'charcoal',
         resourcePerSecond: {
             'energy': -34,
@@ -513,8 +513,8 @@ Game.buildingData = (function () {
 
     // Wood
     instance.woodT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Woodcutter',
-        desc: 'Build an axe for your woodcutter.',
+        name: '手工业伐木队',
+        desc: '为伐木工配发斧具，向皇家工坊供应基础木材。',
         resource: 'wood',
         unlocked: true,
         resourcePerSecond: {
@@ -527,8 +527,8 @@ Game.buildingData = (function () {
     });
 
     instance.woodT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Laser Cutter',
-        desc: 'Laser Cutters slice trees (and fingers) quicker than axes and produce a lot more wood.',
+        name: '工业激光锯',
+        desc: '用工业激光高速切割林木，显著提高木材产量。',
         resource: 'wood',
         resourcePerSecond: {
             'energy': -4,
@@ -542,8 +542,8 @@ Game.buildingData = (function () {
     });
 
     instance.woodT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Mass Deforester',
-        desc: 'This machine is the reason we\'re losing our rainforests. At least we get lots of wood!',
+        name: '行星林业机群',
+        desc: '自动规划采伐与补种，在行星尺度持续供应木材。',
         resource: 'wood',
         resourcePerSecond: {
             'energy': -16,
@@ -557,8 +557,8 @@ Game.buildingData = (function () {
     });
 
     instance.woodT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Biomass Infuser',
-        desc: 'Creates Wood using old, useless materials found everywhere on Earth by crushing them and packing what remains as densely as possible until it can be used as Wood again.',
+        name: '量子木质重构器',
+        desc: '把废弃生物质分解后重新排列纤维，制造可重复使用的标准木材。',
         resource: 'wood',
         resourcePerSecond: {
             'energy': -43,
@@ -573,8 +573,8 @@ Game.buildingData = (function () {
 
     // Silicon
     instance.siliconT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Empowered Blowtorch',
-        desc: 'This type of blowtorch instantly turns sand into Silicon, but only on a small scale. To make it, extraterrestrial resources are required.',
+        name: '手工业晶圆喷灯',
+        desc: '用强化喷灯熔炼少量石英砂，制成最初的硅晶圆。',
         resource: 'silicon',
         resourcePerSecond: {
             'silicon': 1
@@ -586,8 +586,8 @@ Game.buildingData = (function () {
     });
 
     instance.siliconT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Seaside Scorcher',
-        desc: 'This tool almost melts parts of beaches to get silicon at a larger scale.',
+        name: '工业硅料熔炉',
+        desc: '在工业炉中大规模熔炼砂料，提取电子级硅。',
         resource: 'silicon',
         resourcePerSecond: {
             'energy': -18,
@@ -601,8 +601,8 @@ Game.buildingData = (function () {
     });
 
     instance.siliconT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Beach Annihilator',
-        desc: 'This weapon of mass destruction has been re-labelled and now hovers above coast-lines, or what is now left of them.',
+        name: '行星晶圆工厂',
+        desc: '从提纯硅锭到切片封装全线自动化，批量生产硅晶圆。',
         resource: 'silicon',
         resourcePerSecond: {
             'energy': -53,
@@ -616,8 +616,8 @@ Game.buildingData = (function () {
     });
 
     instance.siliconT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Desert Destroyer',
-        desc: 'This large ship orbits around the planet, focused in the Sahara Desert, tearing up sand from Earth and turning it into Silicon under intense heat.',
+        name: '量子轨道炼硅舰',
+        desc: '在轨道上采集并精炼荒漠砂料，以量子热场制造高纯硅晶圆。',
         resource: 'silicon',
         resourcePerSecond: {
             'energy': -138,
@@ -636,8 +636,8 @@ Game.buildingData = (function () {
 
     // Lunarite
     instance.lunariteT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Native Moon Worker',
-        desc: 'Bribe local workers to mine your Lunarite.',
+        name: '手工业月面矿工',
+        desc: '派出首批月面矿工，以简易工具采集月岩。',
         resource: 'lunarite',
         resourcePerSecond: {
             'lunarite': 1
@@ -648,8 +648,8 @@ Game.buildingData = (function () {
     });
 
     instance.lunariteT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Low-Gravity Drill',
-        desc: 'These drills practically float!',
+        name: '工业低重力钻机',
+        desc: '针对月球低重力改造的钻机，轻巧得几乎会飘起来。',
         resource: 'lunarite',
         resourcePerSecond: {
             'energy': -20,
@@ -663,8 +663,8 @@ Game.buildingData = (function () {
     });
 
     instance.lunariteT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Moon Quarry',
-        desc: 'This quarry tears up the surface of the moon so much that it can be seen from Earth.',
+        name: '行星月岩采石场',
+        desc: '在月面建立大型采石场，其作业区从地球都清晰可见。',
         resource: 'lunarite',
         resourcePerSecond: {
             'energy': -70,
@@ -678,8 +678,8 @@ Game.buildingData = (function () {
     });
 
     instance.lunariteT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Planetary Excavator',
-        desc: 'This large machine dives deep into the Earth to find large pools of Lunarite found near the core. This is originally where the metal on the Moon comes from.',
+        name: '量子地核挖掘机',
+        desc: '深入行星内部寻找与月岩同源的矿层，并以量子传送技术运出。',
         resource: 'lunarite',
         resourcePerSecond: {
             'energy': -182,
@@ -694,8 +694,8 @@ Game.buildingData = (function () {
 
     // Methane
     instance.methaneT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Vacuum Cleaner',
-        desc: 'Sucks in methane and cleans the planet at the same time!',
+        name: '手工业甲烷收集器',
+        desc: '吸入大气中的甲烷并压缩装罐，顺便让空气干净一点。',
         resource: 'methane',
         resourcePerSecond: {
             'methane': 1
@@ -706,8 +706,8 @@ Game.buildingData = (function () {
     });
 
     instance.methaneT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Suction Excavator',
-        desc: 'Sucks more than anything!',
+        name: '工业气体抽取机',
+        desc: '以强力泵组从金星大气持续抽取甲烷。',
         resource: 'methane',
         resourcePerSecond: {
             'energy': -16,
@@ -721,8 +721,8 @@ Game.buildingData = (function () {
     });
 
     instance.methaneT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Space Cow Plantation',
-        desc: 'These hold cows genetically moodified to produce methane constantly',
+        name: '行星生物甲烷场',
+        desc: '以工程生物持续制造并回收甲烷，帝国拒绝解释其中细节。',
         resource: 'methane',
         resourcePerSecond: {
             'energy': -49,
@@ -736,8 +736,8 @@ Game.buildingData = (function () {
     });
 
     instance.methaneT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Hydrothermal Vent',
-        desc: 'Collect gas from deep sea vents on the ocean floor of Titan.',
+        name: '量子深海气井',
+        desc: '从土卫六海底热液喷口分离甲烷，并通过量子管线输送。',
         resource: 'methane',
         resourcePerSecond: {
             'energy': -132,
@@ -752,8 +752,8 @@ Game.buildingData = (function () {
 
     // Titanium
     instance.titaniumT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Explorer',
-        desc: 'Hire explorers to search for Titanium on the surface, uncovered by winds on Mars.',
+        name: '手工业火星勘探队',
+        desc: '派遣勘探队搜寻被火星风暴暴露的钛矿，并就地冶成合金。',
         resource: 'titanium',
         resourcePerSecond: {
             'titanium': 1
@@ -764,8 +764,8 @@ Game.buildingData = (function () {
     });
 
     instance.titaniumT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Lunarite Drill',
-        desc: 'These Lunarite Drills are extremely powerful, needed to mine out Titanium from inside Mars\' crust.',
+        name: '工业月岩钻机',
+        desc: '以月岩强化钻头深入火星地壳，开采钛矿。',
         resource: 'titanium',
         resourcePerSecond: {
             'energy': -13,
@@ -779,8 +779,8 @@ Game.buildingData = (function () {
     });
 
     instance.titaniumT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Penta-Drill',
-        desc: 'This is a mining machine modified to have 5 drills on its face. This allows for a massive increase in resources gained per second.',
+        name: '行星五联钻机',
+        desc: '五组钻头同时掘进，大幅提高行星钛合金产能。',
         resource: 'titanium',
         resourcePerSecond: {
             'energy': -46,
@@ -794,8 +794,8 @@ Game.buildingData = (function () {
     });
 
     instance.titaniumT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Drill of Titans',
-        desc: 'This mighty drill is said to have been wielded by Titans themselves, many milennia ago.',
+        name: '量子泰坦钻机',
+        desc: '传说只有泰坦才能挥动的巨钻，如今由量子控制系统负责。',
         resource: 'titanium',
         resourcePerSecond: {
             'energy': -123,
@@ -810,8 +810,8 @@ Game.buildingData = (function () {
 
     // Gold
     instance.goldT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Rocket Droid',
-        desc: 'Powered by Methane, this droid scouts the asteroids for gold deposits.',
+        name: '手工业探金机器人',
+        desc: '由甲烷驱动的小型机器人，在小行星表面寻找金矿。',
         resource: 'gold',
         resourcePerSecond: {
             'gold': 1
@@ -823,8 +823,8 @@ Game.buildingData = (function () {
     });
 
     instance.goldT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Asteroid Destroyer',
-        desc: 'Mines through asteroids to find Gold. It is much more effective than the simple droid.',
+        name: '工业小行星破碎机',
+        desc: '粉碎小行星并筛选金矿，比单台勘探机器人高效得多。',
         resource: 'gold',
         resourcePerSecond: {
             'energy': -19,
@@ -838,8 +838,8 @@ Game.buildingData = (function () {
     });
 
     instance.goldT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Death Star Jr',
-        desc: 'That\'s no moon! That\'s a Space Station! This cuts through asteroids to expose all of the Gold in the centers.',
+        name: '行星轨道采金站',
+        desc: '这不是月亮，而是一座切开小行星核心、提炼金锭的轨道空间站。',
         resource: 'gold',
         resourcePerSecond: {
             'energy': -81,
@@ -853,8 +853,8 @@ Game.buildingData = (function () {
     });
 
     instance.goldT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Chronal Actuator',
-        desc: 'Speeds up time through quantum physics in order to produce even more Gold.',
+        name: '量子时序炼金炉',
+        desc: '加速精炼区的局部时间，让更多金锭在同一秒内出炉。',
         resource: 'gold',
         resourcePerSecond: {
             'energy': -223,
@@ -869,8 +869,8 @@ Game.buildingData = (function () {
 
     // Silver
     instance.silverT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Scout Ship',
-        desc: 'The Scout Ship searches through the asteroid field for pieces of silver embedded in asteroids.',
+        name: '手工业探银艇',
+        desc: '小型探银艇穿梭于小行星群，收集裸露的白银矿块。',
         resource: 'silver',
         resourcePerSecond: {
             'silver': 1
@@ -882,8 +882,8 @@ Game.buildingData = (function () {
     });
 
     instance.silverT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Interplanetary Laser',
-        desc: 'Cuts through asteroids to find silver deposits in their cores.',
+        name: '工业行星际激光器',
+        desc: '以激光切开小行星，寻找其核心的白银矿脉。',
         resource: 'silver',
         resourcePerSecond: {
             'energy': -24,
@@ -897,8 +897,8 @@ Game.buildingData = (function () {
     });
 
     instance.silverT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Big Bertha',
-        desc: 'This large, space drill, named after the World War One Howitzer built almost a milienia ago, is a silver seeking machine specially designed for mining asteroids.',
+        name: '行星重型探银钻机',
+        desc: '专为小行星采矿设计的重型空间钻机，持续追踪并开采白银。',
         resource: 'silver',
         resourcePerSecond: {
             'energy': -65,
@@ -912,8 +912,8 @@ Game.buildingData = (function () {
     });
 
     instance.silverT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Atomic Cannon',
-        desc: 'This powerful cannon orbits Neptune and can atomise the surface of asteroids, revealing the silver within.',
+        name: '量子原子剥离炮',
+        desc: '从海王星轨道剥离小行星表层原子，显露其中的白银矿体。',
         resource: 'silver',
         resourcePerSecond: {
             'energy': -170,
@@ -932,8 +932,8 @@ Game.buildingData = (function () {
 
     // Hydrogen
     instance.hydrogenT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Hydrogen Collector',
-        desc: 'This collector travels around Jupiter seeking Hydrogen to store to bring back to Earth.',
+        name: '手工业氢气收集器',
+        desc: '绕木星飞行并收集氢气，压缩成可运回基地的燃料罐。',
         resource: 'hydrogen',
         resourcePerSecond: {
             'hydrogen': 1
@@ -945,8 +945,8 @@ Game.buildingData = (function () {
     });
 
     instance.hydrogenT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Gaseous Magnet',
-        desc: 'The magnet attracts the Hydrogen to it to increase the amount collected per second.',
+        name: '工业气体磁选机',
+        desc: '用强磁场聚集大气氢，提高氢燃料罐的灌装速度。',
         resource: 'hydrogen',
         resourcePerSecond: {
             'energy': -63,
@@ -960,8 +960,8 @@ Game.buildingData = (function () {
     });
 
     instance.hydrogenT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Electrolytic Cell',
-        desc: 'These are made here on Earth and can turn water into hydrogen with a constant supply of Energy.',
+        name: '行星电解槽群',
+        desc: '在稳定供电下电解水，为行星工业批量生产氢燃料。',
         resource: 'hydrogen',
         resourcePerSecond: {
             'energy': -234,
@@ -975,8 +975,8 @@ Game.buildingData = (function () {
     });
 
     instance.hydrogenT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Hindenburg Excavation',
-        desc: 'Somehow, it works.',
+        name: '量子氢矿开采舰',
+        desc: '直接从气态巨行星的深层大气中开采氢——不知为何，它确实能用。',
         resource: 'hydrogen',
         resourcePerSecond: {
             'energy': -613,
@@ -991,8 +991,8 @@ Game.buildingData = (function () {
 
     // Helium
     instance.heliumT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Helium Drone',
-        desc: 'The Helium Drone scouts out the area on Saturn and picks out spots high in Helium which are then mined slowly by it.',        resource: 'helium',
+        name: '手工业氦-3无人机',
+        desc: '在土星大气中寻找富含氦-3的区域并缓慢采集。',        resource: 'helium',
         resourcePerSecond: {
             'helium': 1
         },
@@ -1003,8 +1003,8 @@ Game.buildingData = (function () {
     });
 
     instance.heliumT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Helium Tanker',
-        desc: 'This huge tanker holds large amounts of Helium and transports it from Saturn to Earth through the vacuum of space.',
+        name: '工业氦-3运输舰',
+        desc: '大型运输舰装载氦-3燃料罐，从土星穿越真空运回基地。',
         resource: 'helium',
         resourcePerSecond: {
             'energy': -72,
@@ -1018,8 +1018,8 @@ Game.buildingData = (function () {
     });
 
     instance.heliumT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Morphic Compressor',
-        desc: 'The Compressor packs helium densely into a small space so that it can be easily transported back to Earth.',
+        name: '行星形态压缩机',
+        desc: '把氦-3高密度压缩进标准燃料罐，大幅提升运输效率。',
         resource: 'helium',
         resourcePerSecond: {
             'energy': -248,
@@ -1033,8 +1033,8 @@ Game.buildingData = (function () {
     });
 
     instance.heliumT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Gas Giant Skimmer',
-        desc: 'Flying into Gas Giants\' atmospheres with a big bucket is the best plan we\'ve had yet!',
+        name: '量子气巨星掠取舰',
+        desc: '飞进气态巨行星大气，张开量子收集场——本质上仍是一只极大的桶。',
         resource: 'helium',
         resourcePerSecond: {
             'energy': -670,
@@ -1049,8 +1049,8 @@ Game.buildingData = (function () {
 
     // Ice
     instance.iceT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Ice Pickaxe',
-        desc: 'The Ice Pickaxe is the simplest way of mining frozen water, and although it is the cheapest, it is the slowest.',
+        name: '手工业深空冰镐',
+        desc: '用冰镐开采冻结水，成本最低，速度也最慢。',
         resource: 'ice',
         resourcePerSecond: {
             'ice': 1
@@ -1062,8 +1062,8 @@ Game.buildingData = (function () {
     });
 
     instance.iceT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Ice Drill',
-        desc: 'The Ice Drill is more effective than the Pickaxe and gains much more Ice every second. However, it does use electricity.',
+        name: '工业低温钻机',
+        desc: '耗电钻取深空冰，效率远高于人工冰镐。',
         resource: 'ice',
         resourcePerSecond: {
             'energy': -83,
@@ -1077,8 +1077,8 @@ Game.buildingData = (function () {
     });
 
     instance.iceT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Ocean Freezer',
-        desc: 'With advanced technology, you are now able to turn Earth\'s water into high-quality Ice, previously only found on Pluto.',
+        name: '行星海洋冻结器',
+        desc: '把行星海水处理成适合深空工程使用的高纯冰。',
         resource: 'ice',
         resourcePerSecond: {
             'energy': -397,
@@ -1092,8 +1092,8 @@ Game.buildingData = (function () {
     });
 
     instance.iceT4 = $.extend({}, baseProducerBuilding, {
-        name: 'Mr Freeze',
-        desc: 'This robot is the coolest guy in the solar system.',
+        name: '量子极寒机器人',
+        desc: '太阳系里最冷静的机器人，所到之处都变成标准深空冰。',
         resource: 'ice',
         resourcePerSecond: {
             'energy': -1135,
@@ -1108,8 +1108,8 @@ Game.buildingData = (function () {
 
     // Meteorite
     instance.meteoriteT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Meteorite Printer',
-        desc: 'Contruct an automated way of producing meteorite without you having to do anything.',
+        name: '手工业陨星合金炉',
+        desc: '消耗等离子核心，小批量熔炼适合深空结构的陨星合金。',
         resource: 'meteorite',
         resourcePerSecond: {
             'plasma': -3,
@@ -1122,8 +1122,8 @@ Game.buildingData = (function () {
     });
 
     instance.meteoriteT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Meteorite Web',
-        desc: 'The Meteorite Web uses nano-fibres made while submerged in highly radioactive liquids to become strong enough to physically catch meteors from the Asteroid Belt. Plasma is required to refine the asteroids into Meteorite Ore, which can be usable.',
+        name: '工业陨星捕获网',
+        desc: '以耐辐射纳米纤维捕获小行星，再用等离子核心将其精炼为陨星合金。',
         resource: 'meteorite',
         resourcePerSecond: {
             'plasma': -21,
@@ -1138,11 +1138,11 @@ Game.buildingData = (function () {
 
     // Research
     instance.scienceT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Home Science Kit',
-        desc: 'Build a small laboratory of your very own to start producing science. Each one produces 0.1 science per second.',
+        name: '手工业皇家机械局',
+        desc: '建立小型实验作坊，每秒整理1份科研档案。',
         resource: 'science',
         resourcePerSecond: {
-            'science': 0.1
+            'science': 1
         },
         cost: {
             'metal': 20,
@@ -1152,8 +1152,8 @@ Game.buildingData = (function () {
     });
 
     instance.scienceT2 = $.extend({}, baseProducerBuilding, {
-        name: 'High School Science',
-        desc: 'Build a more effective laboratory to continue your quest into the realm of science at a significantly faster speed. Each one produces 1 science per second.',
+        name: '工业皇家科学院',
+        desc: '建立制度化实验室，每秒整理1份科研档案。',
         resource: 'science',
         resourcePerSecond: {
             'science': 1
@@ -1166,8 +1166,8 @@ Game.buildingData = (function () {
     });
 
     instance.scienceT3 = $.extend({}, baseProducerBuilding, {
-        name: 'University Laboratory',
-        desc: 'Build an even better version of the old laboratory to further your exploration of the realm of science. Each one produces 10 science per second.',
+        name: '行星联合研究院',
+        desc: '汇集全球与行星基地的学者，每秒整理10份科研档案。',
         resource: 'science',
         resourcePerSecond: {
             'science': 10
@@ -1181,11 +1181,11 @@ Game.buildingData = (function () {
 
     // Solar System
     instance.rocketFuelT1 = $.extend({}, baseProducerBuilding, {
-        name: 'Chemical Plant',
-        desc: 'Chemical plants are used to make rocket fuel automatically.',
+        name: '手工业航天化工作坊',
+        desc: '以早期化工设备调配并灌装火箭燃料。',
         resource: 'rocketFuel',
         resourcePerSecond: {
-            'rocketFuel': 0.2
+            'rocketFuel': 1
         },
         cost: {
             'metal': 1000,
@@ -1195,11 +1195,11 @@ Game.buildingData = (function () {
     });
 
     instance.rocketFuelT2 = $.extend({}, baseProducerBuilding, {
-        name: 'Oxidisation Chamber',
-        desc: 'Oxidisation Chambers make rocket fuel faster and more efficiently than chemical plants.',
+        name: '工业氧化剂反应室',
+        desc: '比普通化工厂更快、更高效地配制火箭燃料。',
         resource: 'rocketFuel',
         resourcePerSecond: {
-            'rocketFuel': 1.5
+            'rocketFuel': 2
         },
         cost: {
             'metal': 12000,
@@ -1209,8 +1209,8 @@ Game.buildingData = (function () {
     });
 
     instance.rocketFuelT3 = $.extend({}, baseProducerBuilding, {
-        name: 'Hydrazine Catalyst',
-        desc: 'These speed up the chemical reactions needed to make rocket fuel by using greenhouse gases such as methane.',
+        name: '行星肼燃料催化器',
+        desc: '利用甲烷等原料加速肼类反应，大批量制造火箭燃料。',
         resource: 'rocketFuel',
         resourcePerSecond: {
             'rocketFuel': 20
