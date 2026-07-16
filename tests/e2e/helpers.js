@@ -14,7 +14,12 @@ async function preparePage(page, options = {}) {
   const errors = [];
 
   if (options.clearStorage !== false) {
-    await page.addInitScript(() => localStorage.clear());
+    await page.addInitScript(() => {
+      const marker = '__zhenhuanE2EStoragePrepared';
+      if (sessionStorage.getItem(marker)) return;
+      localStorage.clear();
+      sessionStorage.setItem(marker, '1');
+    });
   }
 
   await page.route('**/*', async (route) => {
@@ -37,14 +42,40 @@ async function preparePage(page, options = {}) {
   });
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.Game && document.body, null, { timeout: 10_000 });
+  await page.waitForFunction(() => (
+    window.Game &&
+    typeof window.Game.getState === 'function' &&
+    window.Game.getState() &&
+    document.querySelector('#appShell:not([hidden])')
+  ), null, { timeout: 10_000 });
 
   const game = page.locator('#game');
   if (await game.count()) {
     await expect(game).toBeVisible({ timeout: 10_000 });
   }
 
+  if (options.dismissStory !== false) {
+    await dismissStoryDialog(page);
+  }
+
   return errors;
+}
+
+async function dismissStoryDialog(page) {
+  const modal = page.locator('#storyModal');
+  if (await modal.count() === 0 || !await modal.isVisible()) return false;
+
+  let guard = 0;
+  while (await modal.isVisible() && guard < 30) {
+    const storyId = await modal.getAttribute('data-story-id');
+    await modal.locator('[data-close-story]').click();
+    await expect.poll(async () => (
+      await modal.isVisible() ? await modal.getAttribute('data-story-id') : null
+    ), { timeout: 2_000 }).not.toBe(storyId);
+    guard += 1;
+  }
+  await expect(modal).toBeHidden({ timeout: 2_000 });
+  return true;
 }
 
 async function hasChineseProductTitle(page) {
@@ -62,6 +93,7 @@ async function hasChineseProductTitle(page) {
 
 module.exports = {
   SAVE_KEY,
+  dismissStoryDialog,
   hasChineseProductTitle,
   preparePage,
   requireFeature

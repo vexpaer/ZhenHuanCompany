@@ -1,5 +1,5 @@
 const { expect, test } = require('@playwright/test');
-const { preparePage } = require('./helpers');
+const { dismissStoryDialog, preparePage } = require('./helpers');
 
 function navigationTab(page, id) {
   return page.locator(`[data-main-navigation] [data-tab="${id}"]`).first();
@@ -115,13 +115,21 @@ test('科研成本形成递增门槛，同时保留五点科研的仓储入门�
     const onboarding = entries.filter(([, tech]) => tech.unlockStorage === true);
     const invalidCosts = [];
     const invalidEdges = [];
+    const eraTotals = {};
+    const eraMinimums = {
+      palace: 100,
+      earth: 5000,
+      solar: 1000000,
+      interstellar: 30000000
+    };
 
     entries.forEach(([id, tech]) => {
       const science = Number((tech.cost || {}).science);
-      const minimum = tech.unlockStorage ? 5 : (tech.era === 'palace' ? 30 : (tech.era === 'earth' ? 1200 : 1));
+      const minimum = tech.unlockStorage ? 5 : (eraMinimums[tech.era] || 1);
       if (!Number.isInteger(science) || science < minimum) {
         invalidCosts.push({ id, era: tech.era, science, minimum });
       }
+      eraTotals[tech.era] = (eraTotals[tech.era] || 0) + science;
 
       (tech.requires || []).forEach((parentId) => {
         const parent = techs[parentId];
@@ -136,7 +144,8 @@ test('科研成本形成递增门槛，同时保留五点科研的仓储入门�
     return {
       onboarding: onboarding.map(([id, tech]) => ({ id, cost: tech.cost })),
       invalidCosts,
-      invalidEdges
+      invalidEdges,
+      eraTotals
     };
   });
 
@@ -144,6 +153,14 @@ test('科研成本形成递增门槛，同时保留五点科研的仓储入门�
   expect(audit.onboarding[0].cost).toEqual({ science: 5 });
   expect(audit.invalidCosts).toEqual([]);
   expect(audit.invalidEdges).toEqual([]);
+  expect(audit.eraTotals.palace).toBeGreaterThanOrEqual(30000);
+  expect(audit.eraTotals.palace).toBeLessThanOrEqual(40000);
+  expect(audit.eraTotals.earth).toBeGreaterThanOrEqual(3000000);
+  expect(audit.eraTotals.earth).toBeLessThanOrEqual(4000000);
+  expect(audit.eraTotals.solar).toBeGreaterThanOrEqual(45000000);
+  expect(audit.eraTotals.solar).toBeLessThanOrEqual(60000000);
+  expect(audit.eraTotals.interstellar).toBeGreaterThanOrEqual(500000000);
+  expect(audit.eraTotals.interstellar).toBeLessThanOrEqual(700000000);
 });
 
 test('存在需推进疆域后解锁的二级科研设施，且科研产出为正整数', async ({ page }) => {
@@ -230,6 +247,7 @@ test('地区全部完成后默认折叠项目，并可手动展开', async ({ pa
   const firstRegion = await page.evaluate(() => window.Game.content.regionOrder[0]);
   const progress = await advancePalaceProgress(page, { regionId: firstRegion });
   expect(progress.reached, `${firstRegion} 应能通过公开游戏流程完成`).toBe(true);
+  await dismissStoryDialog(page);
 
   await navigationTab(page, 'territory').click();
   const region = page.locator(`[data-region-id="${firstRegion}"]`);

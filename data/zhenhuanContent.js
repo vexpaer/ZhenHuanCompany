@@ -143,40 +143,40 @@
     var techs = {
         /* 一项科技只产生一项明确解锁。科研档案成本则随时代显著增长。 */
         storageUpgrades: { name: '库房扩建法', desc: '允许各类实体物资扩建独立库房；每次须以整仓物资施工，完工后容量翻倍。', era: 'palace', cost: { science: 5 }, unlockStorage: true },
-        palaceAdministration: { name: '宫务采办章程', desc: '建立疆域事务的登记与核验规程。', era: 'palace', requires: ['storageUpgrades'], cost: { science: 40, silverTael: 25, palaceWood: 15 }, unlockTabs: ['territory'] },
-        weavingProcurement: { name: '织造采办', desc: '核定织造规格与采买渠道，开放宫缎入库。', era: 'palace', requires: ['palaceAdministration'], cost: { science: 120, silverTael: 60, jewelry: 15 }, unlockResources: ['silk'] },
-        archiveCopying: { name: '宫籍誊录', desc: '制定抄录、校勘与封存规程，开放典籍整理。', era: 'palace', requires: ['weavingProcurement'], cost: { science: 300, silverTael: 120, silk: 35 }, unlockResources: ['classics'] },
-        herbalMedicineCatalog: { name: '太医院药目', desc: '核对药材产地、炮制法与验收标准，开放药材采办。', era: 'palace', requires: ['archiveCopying'], cost: { science: 700, classics: 45, silverTael: 180 }, unlockResources: ['herb'] },
-        incenseMateria: { name: '香料方物考', desc: '以药目和宫中旧方核对各类香料，开放香料采办。', era: 'palace', requires: ['herbalMedicineCatalog'], cost: { science: 1200, classics: 80, herb: 60, jewelry: 35 }, unlockResources: ['spice'] },
-        palaceCredentials: { name: '宫门验牌制度', desc: '统一登记宫人身份与出入权限，开放腰牌核验。', era: 'palace', requires: ['incenseMateria'], cost: { science: 2000, classics: 140, spice: 100, silverTael: 300 }, unlockResources: ['token'] },
+        palaceAdministration: { name: '宫务采办章程', desc: '建立疆域事务的登记与核验规程。', era: 'palace', requires: ['storageUpgrades'], cost: { science: 100, silverTael: 25, palaceWood: 15 }, unlockTabs: ['territory'] },
+        weavingProcurement: { name: '织造采办', desc: '核定织造规格与采买渠道，开放宫缎入库。', era: 'palace', requires: ['palaceAdministration'], cost: { science: 400, silverTael: 60, jewelry: 15 }, unlockResources: ['silk'] },
+        archiveCopying: { name: '宫籍誊录', desc: '制定抄录、校勘与封存规程，开放典籍整理。', era: 'palace', requires: ['weavingProcurement'], cost: { science: 1400, silverTael: 120, silk: 35 }, unlockResources: ['classics'] },
+        herbalMedicineCatalog: { name: '太医院药目', desc: '核对药材产地、炮制法与验收标准，开放药材采办。', era: 'palace', requires: ['archiveCopying'], cost: { science: 3500, classics: 45, silverTael: 180 }, unlockResources: ['herb'] },
+        incenseMateria: { name: '香料方物考', desc: '以药目和宫中旧方核对各类香料，开放香料采办。', era: 'palace', requires: ['herbalMedicineCatalog'], cost: { science: 8500, classics: 80, herb: 60, jewelry: 35 }, unlockResources: ['spice'] },
+        palaceCredentials: { name: '宫门验牌制度', desc: '统一登记宫人身份与出入权限，开放腰牌核验。', era: 'palace', requires: ['incenseMateria'], cost: { science: 18000, classics: 140, spice: 100, silverTael: 300 }, unlockResources: ['token'] },
 
-        industrialSurvey: { name: '帝国铁矿勘测', desc: '勘定可供近代高炉使用的铁矿，开放钢材生产。', era: 'earth', requiresProject: 'seizeSeal', cost: { science: 1200, silverTael: 500, palaceWood: 260 }, unlockResources: ['metal'] },
-        imperialForestry: { name: '帝国林场规划', desc: '划定工业用材林与运输道路，开放木材生产。', era: 'earth', requires: ['industrialSurvey'], cost: { science: 2000, metal: 180, palaceWood: 320 }, unlockResources: ['wood'] },
-        coalGeology: { name: '煤田地质勘察', desc: '确定主要煤层与竖井位置，开放煤炭生产。', era: 'earth', requires: ['imperialForestry'], cost: { science: 3200, metal: 320, wood: 260 }, unlockResources: ['charcoal'] },
-        crystalGeology: { name: '工业晶体分选', desc: '制定工业晶体的勘探与分选标准，开放工业晶体生产。', era: 'earth', requires: ['coalGeology'], cost: { science: 5000, metal: 520, charcoal: 380 }, unlockResources: ['gem'] },
-        steamIndustry: { name: '蒸汽发电', desc: '改良锅炉与发电机，开放蓄电池生产。', era: 'earth', requires: ['crystalGeology'], cost: { science: 7500, metal: 900, gem: 240, charcoal: 600 }, unlockResources: ['energy'] },
-        steelMaking: { name: '金锭电解精炼', desc: '以电解和火法精炼分离黄金，开放金锭生产。', era: 'earth', requires: ['steamIndustry'], cost: { science: 11000, charcoal: 900, metal: 1400, energy: 1200 }, unlockResources: ['gold'] },
-        silverRefining: { name: '白银精炼', desc: '建立含银矿石的分离和铸锭规程，开放白银生产。', era: 'earth', requires: ['steelMaking'], cost: { science: 16000, metal: 1900, gem: 700, energy: 2200 }, unlockResources: ['silver'] },
-        electricalGrid: { name: '区域电网', desc: '建立单一的交流输电与负荷调度体系。', era: 'earth', requires: ['steamIndustry'], cost: { science: 24000, metal: 2400, energy: 4200 } },
-        petrochemistry: { name: '石油分馏', desc: '完成钻探与分馏试验，开放石油桶生产。', era: 'earth', requires: ['silverRefining'], cost: { science: 36000, charcoal: 2500, energy: 5200, gold: 800 }, unlockResources: ['oil'] },
-        highVoltage: { name: '硅料提纯', desc: '建立高纯硅料熊炼与晶圆切割标准，开放硅晶圆生产。', era: 'earth', requires: ['electricalGrid'], cost: { science: 55000, metal: 4500, energy: 9000, gem: 1800 }, unlockResources: ['silicon'] },
-        automation: { name: '自动生产线', desc: '用传感器与控制器协调一条连续生产线。', era: 'earth', requires: ['highVoltage'], cost: { science: 80000, silicon: 6000, energy: 18000 } },
-        microchips: { name: '硅晶圆光刻', desc: '制造用于自动控制的高密度芯片。', era: 'earth', requires: ['automation'], cost: { science: 120000, silicon: 15000, gem: 6500 } },
-        globalScience: { name: '全球科研网络', desc: '建立一套跨洲共享实验数据的科研网络。', era: 'earth', requires: ['microchips'], cost: { science: 180000, silicon: 26000, gold: 6500 } },
-        orbitalEngineering: { name: '火箭推进剂工程', desc: '制定火箭推进剂的调配与灌装标准，开放火箭燃料生产。', era: 'earth', requires: ['globalScience'], requiresProject: 'unifyEarth', cost: { science: 280000, metal: 70000, silicon: 38000 }, unlockResources: ['rocketFuel'] },
+        industrialSurvey: { name: '帝国铁矿勘测', desc: '勘定可供近代高炉使用的铁矿，开放钢材生产。', era: 'earth', requiresProject: 'seizeSeal', cost: { science: 5000, silverTael: 500, palaceWood: 260 }, unlockResources: ['metal'] },
+        imperialForestry: { name: '帝国林场规划', desc: '划定工业用材林与运输道路，开放木材生产。', era: 'earth', requires: ['industrialSurvey'], cost: { science: 9000, metal: 180, palaceWood: 320 }, unlockResources: ['wood'] },
+        coalGeology: { name: '煤田地质勘察', desc: '确定主要煤层与竖井位置，开放煤炭生产。', era: 'earth', requires: ['imperialForestry'], cost: { science: 15000, metal: 320, wood: 260 }, unlockResources: ['charcoal'] },
+        crystalGeology: { name: '工业晶体分选', desc: '制定工业晶体的勘探与分选标准，开放工业晶体生产。', era: 'earth', requires: ['coalGeology'], cost: { science: 25000, metal: 520, charcoal: 380 }, unlockResources: ['gem'] },
+        steamIndustry: { name: '蒸汽发电', desc: '改良锅炉与发电机，开放蓄电池生产。', era: 'earth', requires: ['crystalGeology'], cost: { science: 40000, metal: 900, gem: 240, charcoal: 600 }, unlockResources: ['energy'] },
+        steelMaking: { name: '金锭电解精炼', desc: '以电解和火法精炼分离黄金，开放金锭生产。', era: 'earth', requires: ['steamIndustry'], cost: { science: 65000, charcoal: 900, metal: 1400, energy: 1200 }, unlockResources: ['gold'] },
+        silverRefining: { name: '白银精炼', desc: '建立含银矿石的分离和铸锭规程，开放白银生产。', era: 'earth', requires: ['steelMaking'], cost: { science: 100000, metal: 1900, gem: 700, energy: 2200 }, unlockResources: ['silver'] },
+        electricalGrid: { name: '区域电网', desc: '建立单一的交流输电与负荷调度体系。', era: 'earth', requires: ['steamIndustry'], cost: { science: 130000, metal: 2400, energy: 4200 } },
+        petrochemistry: { name: '石油分馏', desc: '完成钻探与分馏试验，开放石油桶生产。', era: 'earth', requires: ['silverRefining'], cost: { science: 175000, charcoal: 2500, energy: 5200, gold: 800 }, unlockResources: ['oil'] },
+        highVoltage: { name: '硅料提纯', desc: '建立高纯硅料熊炼与晶圆切割标准，开放硅晶圆生产。', era: 'earth', requires: ['electricalGrid'], cost: { science: 240000, metal: 4500, energy: 9000, gem: 1800 }, unlockResources: ['silicon'] },
+        automation: { name: '自动生产线', desc: '用传感器与控制器协调一条连续生产线。', era: 'earth', requires: ['highVoltage'], cost: { science: 340000, silicon: 6000, energy: 18000 } },
+        microchips: { name: '硅晶圆光刻', desc: '制造用于自动控制的高密度芯片。', era: 'earth', requires: ['automation'], cost: { science: 480000, silicon: 15000, gem: 6500 } },
+        globalScience: { name: '全球科研网络', desc: '建立一套跨洲共享实验数据的科研网络。', era: 'earth', requires: ['microchips'], cost: { science: 680000, silicon: 26000, gold: 6500 } },
+        orbitalEngineering: { name: '火箭推进剂工程', desc: '制定火箭推进剂的调配与灌装标准，开放火箭燃料生产。', era: 'earth', requires: ['globalScience'], requiresProject: 'unifyEarth', cost: { science: 950000, metal: 70000, silicon: 38000 }, unlockResources: ['rocketFuel'] },
 
-        lunarIndustry: { name: '月面工业', desc: '让采掘无人机在真空环境长期工作。', era: 'solar', requires: ['orbitalEngineering'], requiresProject: 'moonBase', cost: { science: 400000, lunarite: 30000, silicon: 40000 } },
-        nuclearPower: { name: '深空核动力', desc: '为远日点基地设计单一的长寿命裂变电源。', era: 'solar', requires: ['lunarIndustry'], cost: { science: 450000, uranium: 20000, titanium: 40000 } },
-        orbitalRefining: { name: '轨道精炼', desc: '在低重力环境建立矿物精炼流程。', era: 'solar', requires: ['lunarIndustry'], cost: { science: 750000, meteorite: 50000, titanium: 70000 } },
-        heliumFusion: { name: '氦-3聚变', desc: '以氦-3燃料罐驱动一类高功率聚变设施。', era: 'solar', requires: ['nuclearPower'], cost: { science: 1400000, helium: 100000, hydrogen: 140000 } },
-        antimatterContainment: { name: '反物质封存', desc: '制造可运输的磁约束容器，开放反物质容器生产。', era: 'solar', requires: ['heliumFusion'], cost: { science: 3000000, energy: 4000000, silicon: 600000 }, unlockResources: ['antimatter'] },
-        stargateTheory: { name: '等离子星门约束', desc: '为皇家星门制造标准化等离子核心，开放等离子核心生产。', era: 'solar', requires: ['antimatterContainment'], requiresProject: 'decodePrecursor', cost: { science: 6000000, antimatter: 14000, meteorite: 800000 }, unlockResources: ['plasma'] },
+        lunarIndustry: { name: '月面工业', desc: '让采掘无人机在真空环境长期工作。', era: 'solar', requires: ['orbitalEngineering'], requiresProject: 'moonBase', cost: { science: 1000000, lunarite: 30000, silicon: 40000 } },
+        nuclearPower: { name: '深空核动力', desc: '为远日点基地设计单一的长寿命裂变电源。', era: 'solar', requires: ['lunarIndustry'], cost: { science: 1800000, uranium: 20000, titanium: 40000 } },
+        orbitalRefining: { name: '轨道精炼', desc: '在低重力环境建立矿物精炼流程。', era: 'solar', requires: ['lunarIndustry'], cost: { science: 3200000, meteorite: 50000, titanium: 70000 } },
+        heliumFusion: { name: '氦-3聚变', desc: '以氦-3燃料罐驱动一类高功率聚变设施。', era: 'solar', requires: ['nuclearPower'], cost: { science: 6000000, helium: 100000, hydrogen: 140000 } },
+        antimatterContainment: { name: '反物质封存', desc: '制造可运输的磁约束容器，开放反物质容器生产。', era: 'solar', requires: ['heliumFusion'], cost: { science: 12000000, energy: 4000000, silicon: 600000 }, unlockResources: ['antimatter'] },
+        stargateTheory: { name: '等离子星门约束', desc: '为皇家星门制造标准化等离子核心，开放等离子核心生产。', era: 'solar', requires: ['antimatterContainment'], requiresProject: 'decodePrecursor', cost: { science: 24000000, antimatter: 14000, meteorite: 800000 }, unlockResources: ['plasma'] },
 
-        warpNavigation: { name: '曲率航法', desc: '为皇家星舰计算一套安全曲率航线。', era: 'interstellar', requires: ['stargateTheory'], cost: { science: 15000000, antimatter: 40000, plasma: 14000 } },
-        imperialFleet: { name: '皇家星舰舰队', desc: '建立一套皇家远征舰队的标准舰型。', era: 'interstellar', requires: ['warpNavigation'], cost: { science: 30000000, antimatter: 90000, titanium: 3500000 } },
-        stellarHarvest: { name: '恒星采集器', desc: '建造从恒星风中捕获高能粒子的采集器。', era: 'interstellar', requires: ['warpNavigation'], cost: { science: 42000000, plasma: 70000, meteorite: 6000000 } },
-        dysonSwarm: { name: '戴森建造群', desc: '建立一支部署太阳轨道采能卫星的自动建造群。', era: 'interstellar', requires: ['stellarHarvest'], cost: { science: 70000000, silicon: 10000000, meteorite: 11000000 } },
-        galacticDiplomacy: { name: '文明臣服协议', desc: '制定一套外星文明加入帝国的臣服协议。', era: 'interstellar', requires: ['imperialFleet'], cost: { science: 100000000, gold: 15000000, antimatter: 220000 } }
+        warpNavigation: { name: '曲率航法', desc: '为皇家星舰计算一套安全曲率航线。', era: 'interstellar', requires: ['stargateTheory'], cost: { science: 30000000, antimatter: 40000, plasma: 14000 } },
+        imperialFleet: { name: '皇家星舰舰队', desc: '建立一套皇家远征舰队的标准舰型。', era: 'interstellar', requires: ['warpNavigation'], cost: { science: 60000000, antimatter: 90000, titanium: 3500000 } },
+        stellarHarvest: { name: '恒星采集器', desc: '建造从恒星风中捕获高能粒子的采集器。', era: 'interstellar', requires: ['warpNavigation'], cost: { science: 90000000, plasma: 70000, meteorite: 6000000 } },
+        dysonSwarm: { name: '戴森建造群', desc: '建立一支部署太阳轨道采能卫星的自动建造群。', era: 'interstellar', requires: ['stellarHarvest'], cost: { science: 150000000, silicon: 10000000, meteorite: 11000000 } },
+        galacticDiplomacy: { name: '文明臣服协议', desc: '制定一套外星文明加入帝国的臣服协议。', era: 'interstellar', requires: ['imperialFleet'], cost: { science: 240000000, gold: 15000000, antimatter: 220000 } }
     };
 
     var factions = {
@@ -212,6 +212,31 @@
         { id: 'tributePlatform', name: '万星朝觐台', desc: '在银河交通节点建设可容纳六大文明使团的巨构。', cost: { titanium: 120000000, silicon: 160000000, energy: 500000000, science: 300000000 } },
         { id: 'coronation', name: '宇宙加冕', desc: '当星门、戴森球、十二星系和六大阵营全部就位，举行最终加冕。', cost: { gold: 100000000, antimatter: 3000000, plasma: 4000000, science: 800000000 } }
     ];
+
+    var storyDialogs = {
+        opening: { title: '碎玉轩，账从零起', kicker: '序章 · 深宫一隅', body: '宫门在身后合拢，甄嬛只分得一座失修的碎玉轩，库中三样物资也都空空如也。先从一两银、一块木料做起，把这处偏殿经营成自己的根基。', continueLabel: '清点库藏' },
+        suiyu: { title: '碎玉轩初定', kicker: '宫廷篇 · 根基初成', body: '漏雨的偏殿已经修妥，针线房与书房也各自有了灯火。碎玉轩不再只是容身之处，翊坤宫掌握的香药库与内务府渠道便成了下一步。', continueLabel: '前往翊坤宫' },
+        yikun: { title: '香药库易主', kicker: '宫廷篇 · 香药易主', body: '欢宜香的账目与证物尽数归档，华妃失去香药库，也失去了号令宫人的财路。如今中宫仍握着最后的名分，景仁宫将是宫墙内的决胜之地。', continueLabel: '移步景仁宫' },
+        jingren: { title: '凤印在手', kicker: '宫廷篇 · 凤印归位', body: '密信、六宫联名与实物账册一同送抵御前，凤印终于归入甄嬛掌中。宫墙内已无对手，宫门外的京城正等待一套能驱动天下的机器与制度。', continueLabel: '走出宫门' },
+        capital: { title: '京城机器轰鸣', kicker: '地球篇 · 机器初鸣', body: '皇家机械局与统一度量衡落地，京城动力网第一次彻夜不息。仅凭一城还撑不起新的帝国，煤钢、铁路与石油必须铺向整个大清疆域。', continueLabel: '经略大清' },
+        qing: { title: '山河接入铁轨', kicker: '地球篇 · 铁路贯域', body: '钢轨把矿区、油田与州府连成一体，分散的工坊开始按同一张图纸运转。下一场竞争不在宫门而在产能，欧亚工业圈的电气化已提上日程。', continueLabel: '拓展欧亚' },
+        eurasia: { title: '欧亚彻夜有光', kicker: '地球篇 · 电流越洲', body: '电网跨越大陆，自动工厂与硅晶圆让帝国拥有了精密计算的能力。机器可以昼夜不停，但若要统筹整颗星球，还需让贸易与科研共同越过国界。', continueLabel: '统筹地球' },
+        unitedEarth: { title: '地球同奉一诏', kicker: '地球篇 · 六合同轨', body: '统一议定书生效，地球第一次共享工业标准、贸易信用与研究网络。疆域已抵达海洋尽头，甄嬛把下一道诏令交给皇家航天中心：向天外起航。', continueLabel: '建设航天中心' },
+        spaceCenter: { title: '火箭越过天门', kicker: '地球篇 · 越过天门', body: '运载火箭越过大气层，昔日宫墙与地球国境在舷窗中缩成一道弧线。第一枚地外印记将落在月球，那里会成为太阳系帝国的前哨。', continueLabel: '登陆月球' },
+        moon: { title: '月面列入版图', kicker: '太阳系篇 · 月面落印', body: '月面前哨亮起灯火，月岩与无人机第一次列入皇家总账。更靠近太阳的水星藏着耐热金属，下一支采掘队将在晨昏线上落脚。', continueLabel: '启程水星' },
+        mercury: { title: '晨昏线上的矿灯', kicker: '太阳系篇 · 逐日采矿', body: '水星采掘站经受住日冕炙烤，钛合金与地热矿浆开始装船。既有了耐高温材料，舰队便可进入金星云海，建立第一座浮空采集站。', continueLabel: '驶向金星' },
+        venus: { title: '云海之上', kicker: '太阳系篇 · 云海设站', body: '浮空站稳在金星云层之上，甲烷与化工原料沿轨道送回帝国。下一站是火星，那里不只需要一座采集器，而要建立能够长期生活的殖民地。', continueLabel: '开拓火星' },
+        mars: { title: '赤土新城', kicker: '太阳系篇 · 赤土立城', body: '温室、反应堆与轨道货运线在火星同时运行，地外居民第一次拥有真正的城市。为让殖民地持续扩张，小行星带的矿物必须接入自动采运链。', continueLabel: '部署采矿群' },
+        asteroid: { title: '群星矿链', kicker: '太阳系篇 · 群石入库', body: '无人机群捕获富矿天体，陨星合金与贵金属如潮水般进入船坞。工业骨架已经齐备，舰队将驶向木星，从巨行星大气中取得远航燃料。', continueLabel: '进发木星' },
+        jupiter: { title: '风暴中的燃料库', kicker: '太阳系篇 · 风暴取气', body: '木星采气环穿行于风暴上层，氢与氦燃料开始供应内太阳系。远处的土星环同时闪烁着冰与同位素信号，新的轨道精炼站该在那里升起。', continueLabel: '驶向土星' },
+        saturn: { title: '环上炼星', kicker: '太阳系篇 · 星环炼物', body: '土星环上的精炼站接通船坞，氦-3与深空冰有了稳定产线。帝国补给线随之越过行星环，向倾斜自转的天王星继续延伸。', continueLabel: '深入外太阳系' },
+        uranus: { title: '帝国抵达冰巨星', kicker: '太阳系篇 · 冰星前哨', body: '低温站在天王星轨道封存甲烷与氢，皇家通信网抵达更暗的深空。海王星的烈风之外便少有补给，必须先在那里建起远航舰队的港口。', continueLabel: '建设海王星港' },
+        neptune: { title: '太阳边缘的灯塔', kicker: '太阳系篇 · 边疆灯塔', body: '燃料库、维修坞与导航阵列在海王星强风上方合为最后一盏灯。再往外，冥王星的极寒适合封存星际工程所需的一切物资与档案。', continueLabel: '前往冥王星' },
+        pluto: { title: '极寒之库', kicker: '太阳系篇 · 极寒后方', body: '冥王星深空库完成封舱，第一批反物质也在磁场中安静悬浮。可靠后方已经备妥，柯伊伯带传来的异常信号却指向一个并非人类的造物。', continueLabel: '监听柯伊伯带' },
+        kuiper: { title: '黑暗中的回声', kicker: '太阳系篇 · 黑暗来信', body: '数千个探测器拼出异常信号的方位，一座古老空间结构从黑暗中显形。它沉睡的时间远超人类文明，先驱者留下的档案或许藏着通往群星的门。', continueLabel: '登临先驱遗迹' },
+        precursor: { title: '古老方程苏醒', kicker: '太阳系篇 · 先驱遗篇', body: '遗迹中的方程被逐项复原，太阳被标注为能够稳定曲率通道的天然锚点。帝国舰队随即回师日心轨道，太阳恒星研究中心将把理论铸成星门。', continueLabel: '回师太阳' },
+        solCenter: { title: '银河门开', kicker: '银河篇 · 星门初开', body: '皇家星门以太阳为锚轰然开启，第一条曲率航道贯穿遥远星海。此后要面对的不再是无主天体，而是六大文明与亿万恒星——银河征服正式开始。', continueLabel: '征服银河' }
+    };
 
     var achievements = [
         { id: 'firstProject', name: '偏殿初定', desc: '完成第一个地区项目。', test: 'projects', value: 1 },
@@ -254,6 +279,7 @@
         starNames: starNames,
         dysonStages: dysonStages,
         throneStages: throneStages,
+        storyDialogs: storyDialogs,
         achievements: achievements,
         ranks: [
             { test: 'start', name: '碎玉轩答应' },

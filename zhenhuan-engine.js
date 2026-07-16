@@ -97,6 +97,7 @@
             buildingCounts: map(),
             flags: map(),
             storyItems: map(),
+            seenStoryDialogs: map(),
             controlledStars: map(),
             dysonStages: map(),
             dysonSpheres: 0,
@@ -371,6 +372,30 @@
             flags: copyMap(state.flags),
             storyItems: copyMap(state.storyItems)
         };
+    }
+
+    function storyDialogExists(id) {
+        return !!(C.storyDialogs && C.storyDialogs[id]);
+    }
+
+    function storyDialogSeen(id) {
+        return !!(state && state.seenStoryDialogs[id]);
+    }
+
+    function markStoryDialogSeen(id) {
+        if (!state || !storyDialogExists(id)) return false;
+        if (state.seenStoryDialogs[id]) return true;
+        state.seenStoryDialogs[id] = true;
+        if (typeof Game.save === 'function') Game.save(true);
+        return true;
+    }
+
+    function unseenStoryDialogIds() {
+        var ids = ['opening'].concat(C.regionOrder || []);
+        return ids.filter(function (id) {
+            if (!storyDialogExists(id) || storyDialogSeen(id)) return false;
+            return id === 'opening' || regionComplete(id);
+        });
     }
 
     function normaliseProductionRates(source) {
@@ -881,6 +906,7 @@
         var savedProjects;
         var i;
         var project;
+        var allowedStoryDialogs = map();
         if (!raw || raw.identity !== C.product || Number(raw.version) !== C.saveVersion) return false;
 
         savedLegacy = raw.legacy || {};
@@ -926,6 +952,18 @@
                 if (!savedProjects[regionId] || !savedProjects[regionId][project.id]) break;
                 completeProject(regionId, project.id, true);
             }
+        }
+
+        allowedStoryDialogs.opening = true;
+        C.regionOrder.forEach(function (id) { allowedStoryDialogs[id] = true; });
+        state.seenStoryDialogs = validBooleanMap(raw.seenStoryDialogs, allowedStoryDialogs);
+        /* Saves created before story dialogs existed should continue from their
+         * current position instead of replaying every historical modal. */
+        if (!raw.seenStoryDialogs) {
+            state.seenStoryDialogs.opening = true;
+            C.regionOrder.forEach(function (id) {
+                if (state.completedRegions[id]) state.seenStoryDialogs[id] = true;
+            });
         }
 
         Object.keys(C.resources).forEach(function (id) {
@@ -1070,6 +1108,9 @@
     Game.getEra = function () { return eraData(state.currentEra); };
     Game.getResourceName = resourceName;
     Game.getResourceDescription = resourceDescription;
+    Game.hasSeenStoryDialog = storyDialogSeen;
+    Game.markStoryDialogSeen = markStoryDialogSeen;
+    Game.getUnseenStoryDialogs = unseenStoryDialogIds;
     Game.getResourceCapacity = resourceCapacity;
     Game.isStorageUnlocked = storageUnlocked;
     Game.getStorageLevel = storageLevel;

@@ -13,6 +13,9 @@
         expandedRegions: {},
         lastDynamicRender: 0
     };
+    var storyQueue = [];
+    var activeStoryId = null;
+    var storyReturnFocus = null;
 
     function resetDisclosureState() {
         ui.expandedTechArchives = {};
@@ -84,6 +87,11 @@
         return Game.getPageTitle();
     }
 
+    function sectionHeading(description, statistic) {
+        return '<div class="section-heading"><p class="section-intro">' + esc(description) + '</p>' +
+            (statistic ? '<div class="stat-pill">' + esc(statistic) + '</div>' : '') + '</div>';
+    }
+
     function renderHeader() {
         var s = state();
         var era = Game.getEra();
@@ -128,7 +136,7 @@
         return '<article class="resource-nav-item ' + (selected ? 'is-selected' : '') + '" data-resource-id="' + esc(id) + '">' +
             '<button class="resource-nav-main" type="button" data-resource-select="' + esc(id) + '" aria-current="' + (selected ? 'true' : 'false') + '">' +
                 icon(id) +
-                '<span class="resource-nav-copy"><strong>' + esc(resource.name) + '</strong><small data-resource-rate="' + esc(id) + '" class="' + (rate < 0 ? 'negative' : '') + '">' + (rate >= 0 ? '+' : '') + format(rate) + '／秒</small></span>' +
+                '<span class="resource-nav-copy" data-resource-summary="' + esc(id) + '"><strong class="resource-nav-name">' + esc(resource.name) + '</strong><small data-resource-rate="' + esc(id) + '" class="resource-nav-rate ' + (rate < 0 ? 'negative' : '') + '">' + (rate >= 0 ? '+' : '') + format(rate) + '／秒</small></span>' +
                 '<span class="resource-nav-amount"><strong data-resource-amount="' + esc(id) + '">' + format(s.resources[id]) + '</strong><small>／<span data-resource-capacity="' + esc(id) + '">' + format(Game.getResourceCapacity(id)) + '</span></small></span>' +
             '</button>' +
             '<button type="button" class="resource-quick-gather" data-gather="' + esc(id) + '" aria-label="' + esc(resource.name) + '增加' + format(manualGain) + '">+' + format(manualGain) + '</button>' +
@@ -180,11 +188,9 @@
         ready = amount >= capacity && nextCapacity > capacity;
         progress = capacity > 0 ? Math.min(100, Math.floor(amount / capacity * 100)) : 0;
         return '<section class="storage-upgrade-panel" data-storage-panel data-storage-resource="' + esc(id) + '">' +
-            '<div class="storage-upgrade-heading"><div><span class="eyebrow">独立库房 · 第' + level + '次扩建</span><h3>' + esc(resource.name) + '仓储</h3></div>' +
-            '<div class="storage-capacity-route"><span>当前 ' + format(capacity) + '</span><b aria-hidden="true">→</b><strong>扩建后 ' + format(nextCapacity) + '</strong></div></div>' +
+            '<div class="storage-inline-copy"><span>库房 · 第' + level + '次扩建</span><strong><b data-storage-current="' + esc(id) + '">' + format(amount) + '</b>／<b data-resource-capacity="' + esc(id) + '">' + format(capacity) + '</b></strong><span aria-hidden="true">→</span><strong>' + format(nextCapacity) + '</strong></div>' +
             '<div class="storage-progress" aria-hidden="true"><span data-storage-progress="' + esc(id) + '" style="width:' + progress + '%"></span></div>' +
-            '<div class="storage-upgrade-footer"><p>须先将' + esc(resource.name) + '装满：<strong data-storage-current="' + esc(id) + '">' + format(amount) + '</strong>／<span data-resource-capacity="' + esc(id) + '">' + format(capacity) + '</span>。施工会消耗整仓物资，完工后库存归零、容量翻倍。</p>' +
-            '<button type="button" class="button button-primary" data-upgrade-storage="' + esc(id) + '" ' + (ready ? '' : 'disabled') + '>清空库存并扩建至 ' + format(nextCapacity) + '</button></div>' +
+            '<button type="button" class="button button-primary" data-upgrade-storage="' + esc(id) + '" ' + (ready ? '' : 'disabled') + '>清空并扩建至 ' + format(nextCapacity) + '</button>' +
         '</section>';
     }
 
@@ -198,7 +204,7 @@
         var palaceTrade;
         var manualGain = Game.getManualGain();
         var catalog = Game.getBuildingCatalog();
-        var output = '<div class="section-heading"><div><span class="eyebrow">清点库藏 · 扩建产能</span><h2>物资与生产设施</h2><p>新物资须先寻得来源；登记入库后，方可调度人手与机械建立生产线。</p></div><div class="stat-pill">总产能 ' + Game.getProductionMultiplier().toFixed(2) + ' 倍</div></div>';
+        var output = sectionHeading('亲自核验一批物资入库，再以库务扩建和生产设施持续补给。', '总产能 ' + Game.getProductionMultiplier().toFixed(2) + ' 倍');
 
         if (ids.indexOf(ui.selectedResource) < 0) ui.selectedResource = ids[0];
         selectedResource = C.resources[ui.selectedResource];
@@ -224,12 +230,11 @@
         }).sort(function (left, right) { return catalog[left].tier - catalog[right].tier; });
 
         output += '<section class="resource-detail" data-resource-detail data-resource-detail-id="' + esc(ui.selectedResource) + '"><header class="resource-detail-hero">' +
-            '<div class="resource-detail-identity">' + icon(ui.selectedResource) + '<div><span class="eyebrow">' + esc(selectedResource.category) + '</span><h3>' + esc(selectedResource.name) + '</h3><p>' + esc(Game.getResourceDescription(ui.selectedResource)) + '</p></div></div>' +
+            '<div class="resource-detail-identity">' + icon(ui.selectedResource) + '<div class="resource-detail-copy"><span class="eyebrow">' + esc(selectedResource.category) + '</span><div class="resource-name-row"><h3>' + esc(selectedResource.name) + '</h3><div class="resource-title-stats"><span><small>每秒变化</small><strong data-resource-rate="' + esc(ui.selectedResource) + '" class="' + (selectedRate < 0 ? 'negative' : '') + '">' + (selectedRate >= 0 ? '+' : '') + format(selectedRate) + '／秒</strong></span><span><small>生产设施</small><strong data-resource-facility-count>' + selectedBuildings.length + '类已开放</strong></span></div></div><p>' + esc(Game.getResourceDescription(ui.selectedResource)) + '</p></div></div>' +
             '<div class="resource-detail-balance"><small>当前库存</small><strong data-resource-amount="' + esc(ui.selectedResource) + '">' + format(state().resources[ui.selectedResource]) + '</strong><span>容量 <b data-resource-capacity="' + esc(ui.selectedResource) + '">' + format(Game.getResourceCapacity(ui.selectedResource)) + '</b></span></div></header>' +
-            '<div class="resource-detail-metrics"><div><small>每秒变化</small><strong data-resource-rate="' + esc(ui.selectedResource) + '" class="' + (selectedRate < 0 ? 'negative' : '') + '">' + (selectedRate >= 0 ? '+' : '') + format(selectedRate) + '／秒</strong></div><div><small>单次采办</small><strong>+' + format(manualGain) + '</strong></div><div><small>生产设施</small><strong>' + selectedBuildings.length + '类已开放</strong></div></div>' +
-            '<div class="manual-gather-panel"><div><strong>' + esc(selectedResource.manual) + '</strong><p>亲自核验一批物资入库。相应设施建成后，库房便可持续获得补给。</p></div><div class="manual-gather-actions"><button type="button" class="button button-primary manual-gather-button" data-gather="' + esc(ui.selectedResource) + '">+' + format(manualGain) + ' ' + esc(selectedResource.name) + '</button>' +
-            (palaceTrade ? '<button type="button" class="button button-quiet" data-trade="' + esc(ui.selectedResource) + '">皇家贸易兑换</button>' : '') + '</div></div>' + renderStoragePanel(ui.selectedResource) +
-            '<section class="resource-facilities"><div class="subsection-heading"><div><span class="eyebrow">库务扩建 · 分级生产</span><h3>' + esc(selectedResource.name) + '生产线</h3><p>设施将随材料储备、疆域工程和时代推进逐级开放。</p></div><div class="segmented" aria-label="建造数量">';
+            '<div class="resource-control-row" data-resource-actions><div class="manual-gather-actions"><button type="button" class="button button-primary manual-gather-button" data-gather="' + esc(ui.selectedResource) + '">+' + format(manualGain) + ' ' + esc(selectedResource.name) + '</button>' +
+            (palaceTrade ? '<button type="button" class="button button-quiet" data-trade="' + esc(ui.selectedResource) + '">皇家贸易兑换</button>' : '') + '</div>' + renderStoragePanel(ui.selectedResource) + '</div>' +
+            '<section class="resource-facilities"><div class="subsection-heading resource-facilities-heading"><h3>' + esc(selectedResource.name) + '生产线</h3><div class="segmented" aria-label="建造数量">';
         [1, 10, 100, 'max'].forEach(function (amount) {
             output += '<button type="button" data-buy-amount="' + amount + '" class="' + (String(ui.buyAmount) === String(amount) ? 'is-active' : '') + '">' + (amount === 'max' ? '最大' : amount) + '</button>';
         });
@@ -261,7 +266,7 @@
             return catalog[id].resource === 'science' && (Game.isBuildingAvailable(id) || (s.buildingCounts[id] || 0) > 0);
         }).sort(function (left, right) { return catalog[left].tier - catalog[right].tier; });
         var scienceRate = Game.getProductionRates().science || 0;
-        var output = '<div class="section-heading"><div><span class="eyebrow">从蒸汽图纸到曲率方程</span><h2>科技</h2><p>每项研究都使用可入库的科研档案和实体实验材料。</p></div><div class="stat-pill">已完成 ' + Object.keys(s.researchedTechs).length + ' 项</div></div>';
+        var output = sectionHeading('科技：积累科研档案，逐项研究帝国技术。', '已完成 ' + Object.keys(s.researchedTechs).length + ' 项');
         output += '<section class="research-production"><div class="subsection-heading"><div><span class="eyebrow">随疆域逐级开放</span><h3>科研档案生产</h3><p>先从碎玉轩书案起步；推进疆域后，更高等级的档案机构会依次开放。</p></div><div class="research-balance"><small>科研档案 · 容量无限</small><strong data-resource-amount="science">' + format(s.resources.science || 0) + '</strong><span data-resource-rate="science" class="' + (scienceRate < 0 ? 'negative' : '') + '">' + (scienceRate >= 0 ? '+' : '') + format(scienceRate) + '／秒</span></div></div><div class="facility-grid research-facility-grid">';
         scienceBuildings.forEach(function (id) { output += renderBuildingCard(id); });
         output += '</div></section>';
@@ -321,7 +326,7 @@
     function renderTerritory() {
         var s = state();
         var completedCount = C.regionOrder.filter(function (id) { return !!s.completedRegions[id]; }).length;
-        var output = '<div class="section-heading"><div><span class="eyebrow">宫廷三处 · 地球五区 · 真实太阳系</span><h2>疆域推进</h2><p>每个地区按顺序完成实体工程；未完成前置项目不能跳关。</p></div><div class="stat-pill">地区 ' + completedCount + '／' + C.regionOrder.length + '</div></div>';
+        var output = sectionHeading('疆域推进：按顺序完成工程，逐步扩张帝国边界。', '地区 ' + completedCount + '／' + C.regionOrder.length);
 
         C.eras.forEach(function (era) {
             var ids = C.regionOrder.filter(function (id) {
@@ -374,7 +379,7 @@
 
     function renderEngineering() {
         var s = state();
-        var output = '<div class="section-heading"><div><span class="eyebrow">皇家星门 · 戴森建造群 · 宇宙凤座</span><h2>帝国超级工程</h2><p>所有巨构按阶段建造，缺少任一加冕条件都不能重启时间线。</p></div><div class="stat-pill">戴森球 ' + s.dysonSpheres + ' 座</div></div>' +
+        var output = sectionHeading('帝国超级工程：分阶段建造星门、戴森球与宇宙凤座。', '戴森球 ' + s.dysonSpheres + ' 座') +
             '<section class="engineering-overview"><div class="stargate-orb ' + (s.flags.stargateActive ? 'is-active' : '') + '"><span></span><strong>' + (s.flags.stargateActive ? '皇家星门运行中' : '皇家星门未激活') + '</strong></div><ul class="requirement-list">' + requirementList() + '</ul></section>' +
             '<section class="mega-project"><div class="subsection-heading"><div><span class="eyebrow">太阳恒星研究中心</span><h3>太阳戴森球</h3><p>建成至少一座，才有资格铸造宇宙凤座。</p></div></div><div class="stage-list">';
         C.dysonStages.forEach(function (stage, index) { output += stageCard(stage, index, 'dyson'); });
@@ -415,7 +420,7 @@
         var indices = C.starNames.map(function (_, index) { return index; });
         var pageSize = 12;
         var pageCount;
-        var output = '<div class="section-heading"><div><span class="eyebrow">真实太阳系 · 七十九个恒星系统</span><h2>星图</h2><p>太阳系诸天体依天文学名称标记；皇家星门之外，七十九个恒星系统静待纳入疆域。</p></div><div class="stat-pill">受控星系 ' + Game.getControlledStarCount() + '／' + C.starNames.length + '</div></div>' + solarTrack();
+        var output = sectionHeading('星图：探索太阳系与恒星系统，扩张银河疆域。', '受控星系 ' + Game.getControlledStarCount() + '／' + C.starNames.length) + solarTrack();
 
         if (!s.flags.stargateActive) {
             output += '<div class="empty-state large"><strong>银河坐标尚未稳定</strong><p>推进至先驱者空间遗迹，并在太阳恒星研究中心激活皇家星门。</p></div>';
@@ -447,7 +452,7 @@
 
     function renderTimeline() {
         var s = state();
-        var output = '<div class="section-heading"><div><span class="eyebrow">加冕后重启 · 普通进度完全清空</span><h2>时间线</h2><p>设置、成就、剧情档案、暗物质结晶和永久升级跨时间线保留。</p></div><div class="stat-pill">暗物质结晶 ' + format(s.legacy.darkMatter) + '</div></div>' +
+        var output = sectionHeading('时间线：加冕后重启，并继承暗物质与永久遗产。', '暗物质结晶 ' + format(s.legacy.darkMatter)) +
             '<section class="timeline-hero"><div><span class="eyebrow">第' + (s.legacy.timeline + 1) + '条时间线</span><h3>' + (s.coronated ? '宇宙加冕已经完成' : '尚未抵达宇宙凤座') + '</h3><p>累计加冕 ' + s.legacy.coronations + ' 次；本时间线生产倍率 ' + Game.getProductionMultiplier().toFixed(2) + ' 倍。首次重启后基础速度至少提升百分之五十。</p></div><button type="button" class="button button-coronation" data-restart-timeline ' + (s.coronated ? '' : 'disabled') + '>重启时间线</button></section>' +
             '<section><div class="subsection-heading"><div><span class="eyebrow">跨越兴衰的永久馈赠</span><h3>时间线遗产</h3></div></div><div class="card-grid">' +
                 legacyCard('production', '跨线工业记忆', '每级令所有自动生产提高百分之二十五。', 12) +
@@ -467,7 +472,7 @@
     function renderAchievements() {
         var s = state();
         var completed = C.achievements.filter(function (item) { return !!s.achievements[item.id]; }).length;
-        var output = '<div class="section-heading"><div><span class="eyebrow">跨时间线永久保留</span><h2>成就</h2><p>成就同时参与下一次宇宙加冕的暗物质收益计算。</p></div><div class="stat-pill">' + completed + '／' + C.achievements.length + '</div></div><div class="achievement-grid">';
+        var output = sectionHeading('成就：记录跨时间线功绩并提高加冕收益。', completed + '／' + C.achievements.length) + '<div class="achievement-grid">';
         C.achievements.forEach(function (achievement) {
             var done = !!s.achievements[achievement.id];
             output += '<article class="achievement-card ' + (done ? 'is-complete' : '') + '"><div class="achievement-seal">' + (done ? '成' : '未') + '</div><div><span class="eyebrow">' + (done ? '已达成 · ' + formatDate(s.achievements[achievement.id]) : '尚未达成') + '</span><h3>' + esc(achievement.name) + '</h3><p>' + esc(achievement.desc) + '</p></div></article>';
@@ -478,7 +483,7 @@
 
     function renderSettings() {
         var s = state();
-        var output = '<div class="section-heading"><div><span class="eyebrow">第一版简体中文</span><h2>设置与存档</h2><p>本作使用独立存档，只读取产品标识与版本相符的存档文本。</p></div><div class="stat-pill">存档版本 1</div></div>' +
+        var output = sectionHeading('设置与存档：管理自动存档、导入导出及显示选项。', '存档版本 1') +
             '<div class="settings-grid"><section class="settings-card"><h3>游戏设置</h3>' +
                 '<label class="toggle-row"><span><strong>自动存档</strong><small>每三十秒保存一次</small></span><input type="checkbox" data-setting="autosave" ' + (s.settings.autosave ? 'checked' : '') + '><i></i></label>' +
                 '<label class="toggle-row"><span><strong>紧凑数字</strong><small>使用万、亿、万亿显示大数</small></span><input type="checkbox" data-setting="compactNumbers" ' + (s.settings.compactNumbers ? 'checked' : '') + '><i></i></label>' +
@@ -607,6 +612,77 @@
         global.setTimeout(function () { modal.attr('hidden', 'hidden'); }, 250);
     }
 
+    function storySeal(id) {
+        var region = C.regions[id];
+        if (id === 'opening') return '启';
+        return region && region.name ? region.name.charAt(0) : '诏';
+    }
+
+    function showNextStory() {
+        var id;
+        var story;
+        var modal;
+        if (activeStoryId || !storyQueue.length) return;
+        id = storyQueue.shift();
+        story = C.storyDialogs && C.storyDialogs[id];
+        if (!story) {
+            showNextStory();
+            return;
+        }
+        modal = $('#storyModal');
+        activeStoryId = id;
+        storyReturnFocus = document.activeElement;
+        modal.attr('data-story-id', id);
+        modal.find('[data-story-seal]').text(storySeal(id));
+        modal.find('[data-story-kicker]').text(story.kicker || '帝国纪事');
+        modal.find('[data-story-title]').text(story.title);
+        modal.find('[data-story-body]').text(story.body);
+        modal.find('[data-close-story]').text(story.continueLabel || '继续经营');
+        Game.markStoryDialogSeen(id);
+        modal.removeAttr('hidden');
+        document.body.classList.add('story-is-open');
+        global.setTimeout(function () {
+            modal.addClass('is-visible');
+            modal.find('[data-close-story]').trigger('focus');
+        }, 20);
+    }
+
+    function queueStory(id) {
+        var alreadyQueued = storyQueue.indexOf(id) >= 0;
+        if (!C.storyDialogs || !C.storyDialogs[id] || Game.hasSeenStoryDialog(id) || activeStoryId === id || alreadyQueued) return;
+        storyQueue.push(id);
+        showNextStory();
+    }
+
+    function queuePendingStories() {
+        Game.getUnseenStoryDialogs().forEach(queueStory);
+    }
+
+    function closeStory() {
+        var modal = $('#storyModal');
+        var returnFocus = storyReturnFocus;
+        var closingStoryId = activeStoryId;
+        if (!activeStoryId) return;
+        modal.removeClass('is-visible');
+        global.setTimeout(function () {
+            if (activeStoryId !== closingStoryId) return;
+            activeStoryId = null;
+            storyReturnFocus = null;
+            modal.attr('hidden', 'hidden').removeAttr('data-story-id');
+            document.body.classList.remove('story-is-open');
+            if (returnFocus && document.contains(returnFocus) && typeof returnFocus.focus === 'function') returnFocus.focus();
+            showNextStory();
+        }, state().settings.reduceMotion ? 0 : 250);
+    }
+
+    function resetStoryQueue() {
+        storyQueue = [];
+        activeStoryId = null;
+        storyReturnFocus = null;
+        $('#storyModal').removeClass('is-visible').attr('hidden', 'hidden').removeAttr('data-story-id');
+        document.body.classList.remove('story-is-open');
+    }
+
     function bindEvents() {
         $(document).on('click', '[data-tab]', function () {
             var tab = $(this).attr('data-tab');
@@ -725,6 +801,10 @@
                 renderAll();
             }
         });
+        $(document).on('click', '[data-close-story]', closeStory);
+        $(document).on('keydown', function (event) {
+            if (event.key === 'Escape' && activeStoryId) closeStory();
+        });
         $(document).on('click', '[data-close-coronation]', closeCoronation);
     }
 
@@ -750,10 +830,13 @@
             if (event.type === 'progression' && event.payload && event.payload.regionCompleted) {
                 ui.expandedRegions[event.payload.regionId] = false;
                 if (ui.tab === 'territory') renderTerritory();
+                queueStory(event.payload.regionId);
             }
             if (event.type === 'timelineRestart' || event.type === 'import' || event.type === 'reset') {
+                resetStoryQueue();
                 resetDisclosureState();
                 renderAll();
+                global.setTimeout(queuePendingStories, 0);
             } else if (event.type === 'era') renderAll();
             if (event.type === 'tick') {
                 refreshNumbers();
@@ -765,5 +848,6 @@
         });
         $('#appLoading').addClass('is-hidden');
         $('#appShell').removeAttr('hidden');
+        queuePendingStories();
     });
 }(window, window.jQuery));
